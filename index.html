@@ -1,3 +1,717 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#03060c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Game Library"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Game Library</title><link rel="stylesheet" href="style.css?v=6"></head>
-<body><div class="ambient"></div><div id="shell"><aside class="rail" id="rail"></aside><main id="main"></main></div><nav id="bottom"></nav><div id="overlay" class="overlay hidden"></div><div id="toast" role="status"></div><input type="file" id="fileInput" accept=".json,.csv" hidden><input type="file" id="photoInput" accept="image/*" hidden><script src="catalog.js"></script><script src="import-list.js?v=6"></script><script src="copies.js?v=6"></script><script src="features.js?v=6"></script><script src="app.js?v=6"></script></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#03060c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Game Library"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Game Library</title><style>
+:root{color-scheme:dark;--bg:#03060c;--text:#f4f7ff;--muted:#a9bdd6;--line:rgba(193,220,255,.16);--glass:rgba(96,144,211,.10);--accent:#77b7ff;--teal:#66dcc6;--gold:#ffcb78;--danger:#ff8c9a;--shadow:0 12px 40px rgba(0,0,0,.24);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{background:var(--bg);min-height:100%;overscroll-behavior:none}body{margin:0;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#193b64 0%,transparent 42%),radial-gradient(ellipse at 90% 25%,#122a55 0%,transparent 40%),#071528;font-size:16px;line-height:1.45}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #85c9ff;outline-offset:2px}button:disabled{opacity:.5;cursor:default}a{color:#a7d6ff}button,input,select,textarea{border-radius:13px;border:1px solid var(--line);background:rgba(126,175,236,.08);color:var(--text)}button{transition:background .18s,transform .18s,border .18s}button:active{transform:scale(.97)}input,select,textarea{width:100%;padding:12px 13px;min-height:44px}input::placeholder,textarea::placeholder{color:#8ba3bf}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a9bdd6' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;padding-right:36px}select option{background:#152741;color:#fff}textarea{resize:vertical;min-height:72px}button svg, .icon svg{width:21px;height:21px;display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.055em;font-weight:750;line-height:1.12}h2{font-size:22px;letter-spacing:-.032em;line-height:1.2}h3{font-size:16px;letter-spacing:-.015em}small,.caption,.subtle{font-size:13px;color:var(--muted)}.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 72% 5%,rgba(55,111,205,.18),transparent 40%),radial-gradient(ellipse at 6% 60%,rgba(35,100,161,.12),transparent 45%)}#shell{max-width:1450px;margin:auto;display:flex;min-height:100vh}#main{min-width:0;flex:1;padding:32px 38px 110px;max-width:1180px;margin:auto;align-self:flex-start;animation:arrive .24s ease}@keyframes arrive{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}.rail{width:234px;position:sticky;top:0;height:100dvh;padding:32px 18px;display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--line);background:rgba(7,21,40,.44);backdrop-filter:blur(20px)}.brand{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.045em;font-size:24px}.brandmark{width:37px;height:37px;display:grid;place-items:center;background:linear-gradient(145deg,#8bc8ff,#477ae5);color:#071528;border-radius:12px;box-shadow:0 4px 20px #4f9bff55}.brandmark svg{width:22px;height:22px}.navlist{display:grid;gap:8px}.navitem{width:100%;padding:13px 15px;border-color:transparent;background:transparent;display:flex;align-items:center;gap:13px;text-align:left;color:#b1c6de;font-size:15px}.navitem.active{color:#fff;border-color:#9bcbff30;background:linear-gradient(140deg,#83b8ff29,#80a9ff0e);box-shadow:inset 0 1px 0 #c7e4ff18}.rail-foot{margin-top:auto;display:grid;gap:10px}.header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:26px}.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#9abadc;margin-bottom:6px}.header p{color:var(--muted);margin-top:7px}.actions{display:flex;gap:8px;align-items:center;flex-shrink:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;min-height:44px;font-weight:600;white-space:nowrap}.btn.primary{background:linear-gradient(135deg,#badfff,#6aa6ff);color:#09213e;border:0;box-shadow:0 5px 25px #5f9cf13b}.btn.secondary{background:rgba(137,184,239,.12);backdrop-filter:blur(15px)}.btn.danger{color:var(--danger)}.btn.small{font-size:14px;padding:8px 11px;min-height:38px}.iconbtn{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:15px;background:rgba(140,193,248,.09)}.glass{background:linear-gradient(145deg,rgba(122,171,231,.12),rgba(67,109,170,.075));border:1px solid var(--line);border-radius:25px;box-shadow:inset 0 1px 0 #dceeff18,0 12px 32px #020b181c;backdrop-filter:blur(22px)}.hero{position:relative;overflow:hidden;padding:28px;display:grid;grid-template-columns:1fr 230px;gap:16px;min-height:230px;margin-bottom:25px;background:radial-gradient(ellipse at 95% 15%,#3763a650,transparent 58%),linear-gradient(145deg,#1d4069a8,#112b50a9)}.hero:after{content:"";position:absolute;right:-80px;bottom:-180px;width:460px;height:460px;border:1px solid #a4d5ff18;border-radius:50%;box-shadow:0 0 0 40px #a4d5ff09,0 0 0 80px #a4d5ff07;pointer-events:none}.hero h2{font-size:clamp(24px,4vw,36px);max-width:450px;margin:.45rem 0 .65rem}.hero p{color:#b4cbe6;max-width:400px}.hero .btn{margin-top:18px}.hero-visual{display:flex;position:relative;align-items:center;justify-content:center;min-height:140px}.ring{width:168px;height:168px;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#84c4ff var(--progress),#afcaff23 0);box-shadow:0 0 36px #85bcff21}.ring:before{content:"";position:absolute;inset:13px;background:linear-gradient(135deg,#244c7c,#132b4e);border-radius:50%;border:1px solid #c0dcff22}.ring-inner{position:relative;text-align:center}.ring-inner strong{display:block;font-size:40px;font-weight:750;letter-spacing:-.07em}.ring-inner span{font-size:12px;color:#c0d8f4}.section{margin-top:30px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:15px}.section-title .link{border:0;background:none;color:#afd7ff;font-size:14px;padding:5px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:18px;min-height:104px;display:flex;flex-direction:column;gap:5px}.metric .icon{color:#a3cdff;margin-bottom:3px}.metric strong{font-size:27px;font-weight:720;letter-spacing:-.04em;line-height:1.2}.metric span{color:var(--muted);font-size:13px}.game-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:19px 15px}.game-card{padding:0;background:transparent;border:0;text-align:left;min-width:0;display:block}.cover{aspect-ratio:2/3;width:100%;position:relative;border-radius:17px;overflow:hidden;background:linear-gradient(140deg,#2c4f7c,#0f243d);border:1px solid #a8cafa22;box-shadow:0 7px 22px #0005}.cover img{display:block;width:100%;height:100%;object-fit:cover}.cover.gold{border:2px solid var(--gold);box-shadow:0 0 14px #efbf5030}.cover-blank{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:11px;font-size:clamp(13px,1.9vw,22px);font-weight:770;line-height:1.2;letter-spacing:-.04em;background:radial-gradient(at 15% 15%,#6086b855,transparent 60%)}.cover-blank svg{margin:0 auto 10px;width:28px;height:28px;opacity:.65}.cover img{position:relative}.game-name{font-weight:620;font-size:14px;line-height:1.3;margin-top:8px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.game-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:4px;color:#a6bad1;font-size:12px}.tag{padding:4px 8px;background:#87a9d11c;border:1px solid #b2d8ff1b;border-radius:99px;color:#c7e3ff;white-space:nowrap;font-size:12px;display:inline-flex;gap:5px;align-items:center}.tag.green{color:#9df0da;background:#61e0b418}.tag.gold{color:#ffd99b;background:#ffca781b}.cover .tag{position:absolute;top:8px;right:8px;background:#091325bb;backdrop-filter:blur(12px);font-weight:700}.progress{height:5px;background:#9ebde127;border-radius:10px;overflow:hidden;margin-top:7px}.progress div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#84b7ff,#7ae0da)}.toolbar{display:grid;gap:10px;margin-bottom:22px}.search-wrap{position:relative;display:flex;align-items:center}.search-wrap svg{position:absolute;left:14px;color:#9db6d2;pointer-events:none}.search-wrap input{padding-left:45px;background:#a5c9ff12;border-radius:16px}.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.filters::-webkit-scrollbar{display:none}.chip{padding:8px 13px;border-radius:99px;font-size:14px;white-space:nowrap;background:#8db7ec0d;color:#aac0d9}.chip.active{background:#8ac2ff28;border-color:#a1d0ff6b;color:#fff}.toolbar-row{display:flex;align-items:center;gap:8px}.toolbar-row select{width:auto;min-width:0;flex:1;font-size:14px;min-height:42px;padding:9px 36px 9px 13px}.empty{padding:28px;text-align:center;color:#aac2da}.empty svg{margin:auto auto 12px;color:#8ab9ee;width:30px;height:30px}.empty h3{margin-bottom:5px;color:#fff}.empty .btn{margin-top:14px}.list{display:grid;gap:10px}.list-item{display:flex;align-items:center;gap:13px;padding:12px;border-radius:18px;text-align:left}.list-item button{border:0;background:none;text-align:left;flex:1;display:flex;align-items:center;gap:12px}.list-item .cover{width:52px;flex-shrink:0;border-radius:10px}.list-content{flex:1;min-width:0}.list-content h3{line-height:1.3}.list-content p{color:#9db6d0;font-size:13px;margin-top:4px}.sortmoves{display:grid;gap:2px}.sortmoves button{padding:4px;display:grid;place-items:center;color:#9db6d0}.sortmoves button svg{width:16px;height:16px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{padding:20px}.panel h2,.panel h3{margin-bottom:15px}.bar-row{display:flex;align-items:center;gap:12px;margin:12px 0}.bar-row span:first-child{width:96px;color:#c0d3e8;font-size:13px}.bar-row .progress{flex:1;margin:0;height:8px}.bar-row strong{font-size:13px;color:#d8eaff;min-width:34px;text-align:right}.chart-months{display:flex;height:150px;align-items:flex-end;justify-content:space-between;gap:7px;padding-top:10px}.month{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}.month-bar{background:linear-gradient(0deg,#407ac6,#94d4ff);border-radius:6px 6px 2px 2px;width:100%;max-width:26px;min-height:3px}.month span{font-size:10px;color:#adc4dd}.rank-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #b6d2f114}.rank-item:last-child{border:0}.rank-item .rank{color:#a2b9d1;font-size:14px;width:23px}.rank-item .cover{width:42px;border-radius:7px}.rank-item button{background:none;border:0;flex:1;text-align:left;padding:0;display:flex;gap:10px;align-items:center}.rank-item .score{font-weight:700;font-size:14px;color:#a5d7ff}.settings-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #b5d7ff14}.settings-line:last-child{border:0}.settings-line p{font-size:13px;color:var(--muted);margin-top:3px}.settings-line .btn{flex-shrink:0}.overlay{position:fixed;inset:0;z-index:100;background:#0209189c;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:16px}.overlay.hidden{display:none}.dialog{width:min(720px,100%);max-height:92dvh;overflow:auto;border-radius:26px;background:linear-gradient(145deg,#1a3559fa,#0a1c33fa);border:1px solid #b2d5ff36;box-shadow:0 20px 100px #000a;position:relative;overscroll-behavior:contain}.dialog-head{position:sticky;top:0;z-index:4;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#142b49d9;backdrop-filter:blur(18px);border-bottom:1px solid #a8c7ee1a}.dialog-head h2{font-size:21px}.dialog-body{padding:22px}.dialog-foot{position:sticky;bottom:0;padding:13px 22px;background:#112643ed;backdrop-filter:blur(20px);display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #c0deff20;z-index:4}.detail-banner{display:flex;gap:19px;align-items:center;margin-bottom:24px}.detail-banner .cover{flex:0 0 116px}.detail-banner h1{font-size:28px}.detail-banner p{color:var(--muted);font-size:14px;margin-top:5px}.detail-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding:4px;border-radius:14px;background:#0a1a2e77;scrollbar-width:none}.detail-tabs button{flex:1;min-width:fit-content;background:transparent;border:0;padding:9px 13px;color:#afc6e0;font-size:14px;white-space:nowrap}.detail-tabs button.active{background:#8fbfff26;color:#fff;box-shadow:inset 0 1px 0 #dcefff25}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px;min-width:0;font-size:13px;color:#c0d2e7}.field.full{grid-column:1/-1}.field label{font-weight:600}.detail-section{margin:21px 0 12px}.detail-section h3{margin:0 0 12px}.checklist{display:grid;gap:8px;margin:12px 0}.task-row{display:flex;align-items:center;gap:9px;padding:10px;background:#8bb7e511;border:1px solid #b5d6ff18;border-radius:12px}.task-row input{width:20px;height:20px;min-height:0;accent-color:#7fc8ff;flex:none}.task-row span{flex:1;overflow-wrap:anywhere}.task-row.done span{text-decoration:line-through;color:#aac1da}.task-row button{border:0;background:none;padding:3px}.task-row button svg{width:18px;height:18px;color:#9db6d2}.rating-total{padding:18px;text-align:center;border-radius:18px;background:linear-gradient(145deg,#315a8a88,#203d6266);border:1px solid #a5ceff26;margin-bottom:19px}.rating-total strong{display:block;font-size:38px;font-weight:760;letter-spacing:-.04em}.rating-row{display:grid;grid-template-columns:121px 1fr 54px;align-items:center;gap:9px;margin:12px 0}.rating-row label{font-size:14px;display:flex;align-items:center;gap:7px}.rating-row input[type=checkbox]{width:17px;height:17px;min-height:0;accent-color:#8ec8ff;flex:none}.rating-row input[type=range]{padding:0;min-height:26px;accent-color:#87c5ff}.rating-row span{font-size:13px;text-align:right;color:#cce5ff}.catalog-list{display:grid;gap:8px;margin-top:12px;max-height:43dvh;overflow:auto}.catalog-row{display:flex;align-items:center;width:100%;padding:9px 12px;text-align:left;gap:12px;background:#8dbaff10;border:1px solid #add5ff17;border-radius:16px}.catalog-row .cover{width:46px;flex-shrink:0;border-radius:8px}.catalog-row .list-content{flex:1}.catalog-row .plus{color:#aad4ff}.notice{font-size:13px;color:#adc5df;background:#78b1ff10;border:1px solid #90c0ff21;border-radius:13px;padding:11px 13px;margin:12px 0}.notice a{color:#b8dfff}.row-flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row-flex .flex{flex:1;min-width:120px}.hidden{display:none!important}.mobile-brand{display:none}#bottom{display:none}#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:200;max-width:calc(100vw - 30px);padding:11px 17px;border-radius:16px;background:#284b74f2;border:1px solid #a6d2ff55;color:white;box-shadow:var(--shadow);transition:.22s;font-size:14px}#toast.show{opacity:1;transform:translate(-50%,0)}.source-note{font-size:13px;color:#9db5d0;line-height:1.5}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border:1px solid #a2c6f11b;border-radius:7px;background:#8bb7ff0b;font-size:12px;color:#b7cde4;display:grid;place-items:center}.day.filled{background:#60c8bb44;border-color:#83dfcf66;color:#defdf8}.day.blank{visibility:hidden}.tier-row{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #a8c8ed1c}.tier-letter{width:42px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:750;background:#8ac2ff2d;color:#cde7ff;flex-shrink:0}.tier-covers{display:flex;gap:6px;overflow-x:auto}.tier-covers button{width:44px;min-width:44px;border:0;padding:0;background:none}.tier-covers .cover{border-radius:7px}.desktop-hide{display:none}
+@media(min-width:1200px){.game-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1000px){.rail{width:190px;padding:24px 12px}.brand{font-size:21px}.brandmark{width:33px;height:33px}#main{padding:27px 24px 100px}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:14px}.metric strong{font-size:23px}}
+@media(max-width:720px){body{background:radial-gradient(ellipse at 25% 0%,#1b416f 0%,transparent 37%),radial-gradient(ellipse at 100% 38%,#142e5c 0%,transparent 49%),#071528}#shell{display:block}.rail{display:none}#main{padding:calc(17px + env(safe-area-inset-top)) 16px calc(105px + env(safe-area-inset-bottom));width:100%}.mobile-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.mobile-brand .brand{font-size:22px}.mobile-brand .brandmark{width:32px;height:32px;border-radius:10px}.header{margin-bottom:20px;align-items:center}.header h1{font-size:34px}.header p{font-size:14px;margin-top:5px}.header .eyebrow{display:none}.actions .btn span{display:none}.actions .btn{width:47px;height:47px;padding:0;border-radius:16px}.hero{padding:20px;grid-template-columns:1fr 108px;min-height:180px;gap:8px;border-radius:24px;margin-bottom:19px}.hero h2{font-size:25px;margin:6px 0 8px}.hero p{font-size:13px}.hero .eyebrow{font-size:10px}.hero .btn{font-size:13px;padding:9px 11px;min-height:36px;margin-top:12px}.hero-visual{min-height:100px}.ring{width:105px;height:105px}.ring:before{inset:9px}.ring-inner strong{font-size:29px}.ring-inner span{font-size:10px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{min-height:91px;padding:13px 15px;border-radius:19px;gap:4px}.metric strong{font-size:24px}.metric span{font-size:13px}.metric .icon svg{width:18px;height:18px}.section{margin-top:25px}.section-title h2,h2{font-size:21px}.section-title{margin-bottom:12px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 10px}.cover{border-radius:12px}.game-name{font-size:13px;line-height:1.25;margin-top:7px;min-height:0}.game-meta{font-size:11px}.cover .tag{top:5px;right:5px;padding:3px 6px;font-size:10px}.toolbar{margin-bottom:19px}.grid-2{grid-template-columns:1fr;gap:11px}.panel{padding:16px;border-radius:20px}.list-item{padding:10px}.settings-line{align-items:flex-start}.settings-line .btn{font-size:12px;min-height:36px;padding:8px}.dialog{max-height:94dvh;border-radius:24px 24px 0 0;width:100%;margin-top:auto;border-bottom:0}.overlay{padding:0;align-items:flex-end}.dialog-head{padding:14px 16px}.dialog-body{padding:17px}.dialog-foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}.dialog-head .iconbtn{width:37px;height:37px}.detail-banner .cover{flex-basis:87px}.detail-banner{gap:14px}.detail-banner h1{font-size:25px}.rating-row{grid-template-columns:108px 1fr 46px;gap:6px}.rating-row label{font-size:13px}.formgrid{gap:10px}.field{font-size:12px}.field input,.field select{font-size:16px;min-height:44px}.detail-tabs button{padding:9px 12px}.catalog-list{max-height:42dvh}.desktop-hide{display:inline-flex}#bottom{position:fixed;display:flex;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:25px;z-index:50;align-items:center;justify-content:space-around;gap:2px;background:linear-gradient(150deg,#557ca352,#19395fc2 60%,#0f233eab);border:1px solid #b5dbff38;box-shadow:0 13px 40px #020b18aa,inset 0 1px 1px #e6f4ff4a;backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7)}#bottom button{border:1px solid transparent;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border-radius:19px;background:transparent;color:#a9c5e1;font-size:10px;letter-spacing:.01em;white-space:nowrap}#bottom button svg{width:22px;height:22px}#bottom button.active{color:#f4faff;background:linear-gradient(145deg,#acd5ff53,#73a9f323);border-color:#cce9ff40;box-shadow:inset 0 1px 0 #e1f3ff36,0 3px 12px #020c1f33}#toast{bottom:calc(88px + env(safe-area-inset-bottom));width:max-content}.cover-blank svg{width:22px;height:22px}.cover-blank{font-size:13px}}
+@media(max-width:370px){#main{padding-left:12px;padding-right:12px}.hero{padding:15px;grid-template-columns:1fr 90px}.ring{width:88px;height:88px}.ring-inner strong{font-size:25px}.game-grid{gap:13px 8px}.rating-row{grid-template-columns:96px 1fr 42px}.hero h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Mobile layout and deep-space glass */
+html,body{max-width:100%;width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+body{background:#03060c;isolation:isolate;}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 9% 0%,#102342 0%,#09152c 28%,transparent 62%),radial-gradient(ellipse at 100% 44%,#0c1e39 0%,#06101f 35%,transparent 70%),linear-gradient(155deg,#050c18,#020409 62%,#060d1b)}
+.ambient:before{content:"";position:absolute;inset:-12% -15%;background:radial-gradient(ellipse at 20% 14%,#3b6dbd26 0%,transparent 30%),radial-gradient(ellipse at 87% 68%,#3b6dc51d 0%,transparent 31%),radial-gradient(ellipse at 15% 92%,#204c7430 0%,transparent 36%);filter:blur(46px);transform:rotate(-9deg)}
+.ambient:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 80.8% 10.4%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 91.6% 72.6%,rgba(225,242,255,0.28) 0 1.0px,transparent 1.6px),radial-gradient(circle at 42.9% 4.3%,rgba(225,242,255,0.23) 0 1.0px,transparent 1.6px),radial-gradient(circle at 64.8% 76.7%,rgba(225,242,255,0.25) 0 1.0px,transparent 1.6px),radial-gradient(circle at 69.3% 38.1%,rgba(225,242,255,0.38) 0 1.0px,transparent 1.6px),radial-gradient(circle at 82.7% 24.1%,rgba(225,242,255,0.24) 0 1.0px,transparent 1.6px),radial-gradient(circle at 42.6% 96.8%,rgba(225,242,255,0.33) 0 1.0px,transparent 1.6px),radial-gradient(circle at 83.5% 18.1%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 74.9% 85.2%,rgba(225,242,255,0.32) 0 1.0px,transparent 1.6px),radial-gradient(circle at 21.2% 10.9%,rgba(225,242,255,0.23) 0 1.0px,transparent 1.6px),radial-gradient(circle at 29.6% 59.4%,rgba(225,242,255,0.50) 0 1.0px,transparent 1.6px),radial-gradient(circle at 26.2% 92.2%,rgba(225,242,255,0.24) 0 1.0px,transparent 1.6px),radial-gradient(circle at 50.0% 74.0%,rgba(225,242,255,0.51) 0 1.0px,transparent 1.6px),radial-gradient(circle at 90.4% 94.5%,rgba(225,242,255,0.21) 0 1.0px,transparent 1.6px),radial-gradient(circle at 85.8% 1.2%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 45.9% 36.8%,rgba(225,242,255,0.34) 0 1.0px,transparent 1.6px),radial-gradient(circle at 9.4% 41.1%,rgba(225,242,255,0.43) 0 1.0px,transparent 1.6px),radial-gradient(circle at 66.7% 1.6%,rgba(225,242,255,0.47) 0 1.0px,transparent 1.6px),radial-gradient(circle at 31.8% 53.9%,rgba(225,242,255,0.29) 0 1.0px,transparent 1.6px),radial-gradient(circle at 66.8% 50.4%,rgba(225,242,255,0.50) 0 1.0px,transparent 1.6px),radial-gradient(circle at 6.6% 39.9%,rgba(225,242,255,0.54) 0 1.0px,transparent 1.6px),radial-gradient(circle at 3.2% 11.6%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 71.6% 97.1%,rgba(225,242,255,0.21) 0 1.0px,transparent 1.6px),radial-gradient(circle at 19.7% 68.9%,rgba(225,242,255,0.37) 0 1.0px,transparent 1.6px),radial-gradient(circle at 91.8% 13.3%,rgba(225,242,255,0.23) 0 1.0px,transparent 1.6px),radial-gradient(circle at 21.1% 42.9%,rgba(225,242,255,0.27) 0 1.0px,transparent 1.6px),radial-gradient(circle at 48.3% 9.8%,rgba(225,242,255,0.39) 0 1.0px,transparent 1.6px),radial-gradient(circle at 31.6% 22.6%,rgba(225,242,255,0.23) 0 1.0px,transparent 1.6px),radial-gradient(circle at 31.9% 30.2%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 96.6% 65.3%,rgba(225,242,255,0.50) 0 1.0px,transparent 1.6px),radial-gradient(circle at 47.9% 10.0%,rgba(225,242,255,0.41) 0 1.0px,transparent 1.6px),radial-gradient(circle at 73.4% 97.5%,rgba(225,242,255,0.18) 0 1.0px,transparent 1.6px),radial-gradient(circle at 4.6% 78.1%,rgba(225,242,255,0.27) 0 1.0px,transparent 1.6px),radial-gradient(circle at 2.4% 8.1%,rgba(225,242,255,0.48) 0 1.0px,transparent 1.6px),radial-gradient(circle at 54.0% 91.2%,rgba(225,242,255,0.47) 0 1.0px,transparent 1.6px),radial-gradient(circle at 48.2% 35.1%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 34.8% 17.4%,rgba(225,242,255,0.52) 0 1.0px,transparent 1.6px),radial-gradient(circle at 41.0% 47.4%,rgba(225,242,255,0.33) 0 1.0px,transparent 1.6px),radial-gradient(circle at 54.5% 84.7%,rgba(225,242,255,0.42) 0 1.0px,transparent 1.6px),radial-gradient(circle at 49.2% 67.3%,rgba(225,242,255,0.46) 0 1.0px,transparent 1.6px),radial-gradient(circle at 60.7% 53.1%,rgba(225,242,255,0.25) 0 1.0px,transparent 1.6px),radial-gradient(circle at 15.8% 66.2%,rgba(225,242,255,0.44) 0 1.0px,transparent 1.6px),radial-gradient(circle at 82.7% 26.9%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 42.3% 1.8%,rgba(225,242,255,0.40) 0 1.0px,transparent 1.6px),radial-gradient(circle at 55.9% 26.7%,rgba(225,242,255,0.43) 0 1.0px,transparent 1.6px),radial-gradient(circle at 89.0% 43.0%,rgba(225,242,255,0.41) 0 1.0px,transparent 1.6px),radial-gradient(circle at 58.8% 55.8%,rgba(225,242,255,0.26) 0 1.0px,transparent 1.6px),radial-gradient(circle at 2.8% 98.0%,rgba(225,242,255,0.50) 0 1.0px,transparent 1.6px),radial-gradient(circle at 97.2% 83.7%,rgba(225,242,255,0.23) 0 1.0px,transparent 1.6px),radial-gradient(circle at 17.0% 41.1%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 65.3% 69.7%,rgba(225,242,255,0.43) 0 1.0px,transparent 1.6px),radial-gradient(circle at 46.6% 22.8%,rgba(225,242,255,0.41) 0 1.0px,transparent 1.6px),radial-gradient(circle at 36.8% 66.4%,rgba(225,242,255,0.24) 0 1.0px,transparent 1.6px),radial-gradient(circle at 85.4% 7.5%,rgba(225,242,255,0.55) 0 1.0px,transparent 1.6px),radial-gradient(circle at 95.8% 66.9%,rgba(225,242,255,0.41) 0 1.0px,transparent 1.6px),radial-gradient(circle at 21.0% 60.5%,rgba(225,242,255,0.35) 0 1.0px,transparent 1.6px),radial-gradient(circle at 59.5% 6.3%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 81.4% 64.3%,rgba(225,242,255,0.48) 0 1.0px,transparent 1.6px),radial-gradient(circle at 78.6% 1.3%,rgba(225,242,255,0.27) 0 1.0px,transparent 1.6px),radial-gradient(circle at 59.8% 36.2%,rgba(225,242,255,0.24) 0 1.0px,transparent 1.6px),radial-gradient(circle at 73.9% 91.6%,rgba(225,242,255,0.35) 0 1.0px,transparent 1.6px),radial-gradient(circle at 48.4% 54.8%,rgba(225,242,255,0.46) 0 1.0px,transparent 1.6px),radial-gradient(circle at 58.1% 25.3%,rgba(225,242,255,0.31) 0 1.0px,transparent 1.6px),radial-gradient(circle at 18.4% 36.9%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 34.3% 86.2%,rgba(225,242,255,0.26) 0 1.0px,transparent 1.6px),radial-gradient(circle at 21.3% 34.0%,rgba(225,242,255,0.37) 0 1.0px,transparent 1.6px),radial-gradient(circle at 83.8% 45.9%,rgba(225,242,255,0.33) 0 1.0px,transparent 1.6px),radial-gradient(circle at 80.8% 8.7%,rgba(225,242,255,0.34) 0 1.0px,transparent 1.6px),radial-gradient(circle at 58.9% 13.9%,rgba(225,242,255,0.28) 0 1.0px,transparent 1.6px),radial-gradient(circle at 85.7% 70.3%,rgba(225,242,255,0.30) 0 1.0px,transparent 1.6px),radial-gradient(circle at 94.6% 49.3%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 55.7% 67.9%,rgba(225,242,255,0.51) 0 1.0px,transparent 1.6px),radial-gradient(circle at 30.5% 14.2%,rgba(225,242,255,0.33) 0 1.0px,transparent 1.6px),radial-gradient(circle at 80.3% 87.7%,rgba(225,242,255,0.39) 0 1.0px,transparent 1.6px),radial-gradient(circle at 48.1% 94.0%,rgba(225,242,255,0.30) 0 1.0px,transparent 1.6px),radial-gradient(circle at 63.5% 14.4%,rgba(225,242,255,0.47) 0 1.0px,transparent 1.6px),radial-gradient(circle at 95.2% 57.6%,rgba(225,242,255,0.19) 0 1.0px,transparent 1.6px),radial-gradient(circle at 94.3% 88.5%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 62.9% 47.2%,rgba(225,242,255,0.29) 0 1.0px,transparent 1.6px),radial-gradient(circle at 44.9% 35.3%,rgba(225,242,255,0.21) 0 1.0px,transparent 1.6px),radial-gradient(circle at 14.7% 59.8%,rgba(225,242,255,0.30) 0 1.0px,transparent 1.6px),radial-gradient(circle at 28.4% 40.3%,rgba(225,242,255,0.22) 0 1.0px,transparent 1.6px),radial-gradient(circle at 46.2% 89.3%,rgba(225,242,255,0.25) 0 1.0px,transparent 1.6px),radial-gradient(circle at 69.3% 49.9%,rgba(225,242,255,0.43) 0 1.0px,transparent 1.6px),radial-gradient(circle at 65.0% 22.8%,rgba(225,242,255,0.70) 0 1.6px,transparent 2.2px),radial-gradient(circle at 36.2% 97.8%,rgba(225,242,255,0.21) 0 1.0px,transparent 1.6px),radial-gradient(circle at 30.7% 96.9%,rgba(225,242,255,0.33) 0 1.0px,transparent 1.6px),radial-gradient(circle at 61.9% 44.1%,rgba(225,242,255,0.30) 0 1.0px,transparent 1.6px),radial-gradient(circle at 53.0% 18.3%,rgba(225,242,255,0.20) 0 1.0px,transparent 1.6px),radial-gradient(circle at 33.4% 6.2%,rgba(225,242,255,0.34) 0 1.0px,transparent 1.6px);opacity:.9;}
+.glass{background:linear-gradient(145deg,rgba(132,177,236,.15),rgba(55,96,164,.105));border-color:#b3d5ff28;box-shadow:inset 0 1px 0 #e4f3ff22,inset 0 -1px 0 #adcfff0c,0 13px 30px rgba(0,7,21,.24);backdrop-filter:blur(23px) saturate(1.25);-webkit-backdrop-filter:blur(23px) saturate(1.25)}
+.hero{background:radial-gradient(ellipse at 100% 0%,#6498d72c,transparent 58%),linear-gradient(145deg,#244873bc,#112a50a9);box-shadow:inset 0 1px 0 #def0ff28,0 14px 35px #020a1845}
+.rail{background:#0b1c34a0;-webkit-backdrop-filter:blur(26px) saturate(1.2)}
+#shell,#main,.header,.toolbar,.dialog,.dialog-body,.dialog-head,.dialog-foot{min-width:0;max-width:100%}
+#main{width:100%}
+button,input,select,textarea{min-width:0;max-width:100%}
+input,select,textarea{box-sizing:border-box;inline-size:100%;min-inline-size:0;max-inline-size:100%;font-size:16px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left;min-height:44px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:20px;line-height:20px}
+.field select{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-wrap{width:100%;min-width:0;position:relative}
+.search-wrap>svg{width:20px;height:20px;left:15px;top:50%;transform:translateY(-50%);flex:none;display:block;color:#a6c5e8}
+.search-wrap>input{min-width:0;max-width:100%;padding-left:45px}
+.filters,.tier-covers{flex-wrap:wrap;overflow:visible}
+.toolbar-row{flex-wrap:wrap;align-items:stretch}
+.toolbar-row select{flex:1 1 120px;width:100%;min-width:0}
+.game-grid,.grid-2,.metric-grid,.formgrid{min-width:0;max-width:100%;grid-auto-columns:minmax(0,1fr)}
+.game-card,.game-meta,.list-content,.section-title,.rank-item,.settings-line,.tag{min-width:0}
+.game-meta{flex-wrap:wrap;gap:3px;overflow-wrap:anywhere;line-height:1.2}
+.game-meta span{min-width:0;max-width:100%}
+.list-item,.catalog-row{min-width:0;width:100%;max-width:100%;overflow:hidden}
+.list-item>button{min-width:0;max-width:100%;flex:1 1 0%}
+.list-content h3,.list-content p,.rank-item span,.detail-banner h1,.detail-banner h2,.settings-line p{overflow-wrap:anywhere;word-break:normal}
+.detail-banner>div:last-child{min-width:0;flex:1}
+.detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:100%;overflow:visible}
+.detail-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:10px 5px}
+.dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;overscroll-behavior-x:none}
+.dialog-body,.catalog-list{max-width:100%;min-width:0}
+.catalog-list{overflow-y:auto;overflow-x:hidden}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px;align-items:stretch}
+.field{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;max-width:100%;gap:7px;overflow-wrap:anywhere}
+.field label{display:block;min-width:0;max-width:100%;font-size:13px;line-height:1.3}
+.field>input,.field>textarea,.field>select{display:block;flex:none;width:100%;max-width:100%;min-width:0;min-height:46px}
+.field.full{grid-column:1/-1}
+.field:has(#f_status){grid-column:1/-1}
+.photo-field{grid-column:1/-1;padding:13px;border-radius:16px;border:1px solid #bddcff2e;background:#a0c8ff0b}
+.photo-field label{font-size:14px;color:#dcecff}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.photo-actions .btn{flex:1 1 auto;min-width:0;white-space:normal;text-align:center;padding:11px 12px}
+.photo-actions .btn svg{width:19px;height:19px}
+.photo-status{font-size:13px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.photo-field .btn.small{flex:0 1 auto}
+.rating-row{grid-template-columns:minmax(0,121px) minmax(0,1fr) 54px}
+.rating-row label{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.rating-row input[type=range]{width:100%;min-width:0}
+.row-flex .flex{min-width:0}
+.row-flex a{overflow-wrap:anywhere}
+.rank-item button{min-width:0}
+.rank-item .score{flex:none}
+.settings-line>div{min-width:0;flex:1}
+@media(max-width:720px){
+  #shell{width:100%;overflow-x:clip}
+  #main{width:100%;padding-left:16px;padding-right:16px}
+  .header{gap:10px}
+  .header>div:first-child{min-width:0}
+  .header h1{overflow-wrap:anywhere}
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .filters{gap:7px;margin-bottom:0}
+  .chip{flex:none;padding:8px 11px;font-size:13px}
+  .toolbar-row select{flex:1 1 calc(50% - 5px);font-size:14px}
+  .toolbar-row select:last-child{flex-basis:100%}
+  .dialog{width:100%;max-width:100%;max-height:94dvh}
+  .dialog-head h2{min-width:0;overflow-wrap:anywhere}
+  .dialog-body{padding:16px}
+  .detail-banner{gap:12px}
+  .detail-banner .cover{flex:0 0 83px}
+  .detail-banner h1,.detail-banner h2{font-size:24px}
+  .detail-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .detail-tabs button{font-size:13px;padding:10px 4px}
+  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .field label{font-size:13px;line-height:1.3}
+  .field>input,.field>select,.field>textarea{font-size:16px;min-height:46px;padding:10px 11px}
+  .field>select{padding-right:30px;background-position:right 8px center}
+  .field:has(input[type=date]){grid-column:1/-1}
+  .field:has(#f_status){grid-column:1/-1}
+  .rating-row{grid-template-columns:minmax(0,100px) minmax(0,1fr) 46px;gap:6px}
+  .rating-row label{font-size:13px;gap:4px}
+  .rating-row input[type=checkbox]{flex-shrink:0}
+  .settings-line{flex-wrap:wrap}
+  #bottom{width:auto;max-width:calc(100% - 20px)}
+}
+@media(max-width:360px){
+  #main{padding-left:12px;padding-right:12px}
+  .detail-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .formgrid{gap:12px 9px}
+  .field:has(select){grid-column:1/-1}
+  .rating-row{grid-template-columns:minmax(0,92px) minmax(0,1fr) 42px}
+  .hero{grid-template-columns:minmax(0,1fr) 85px}
+}
+
+/* Near-black navy, with the original translucent panels and star field. */
+.glass{background:linear-gradient(145deg,rgba(111,157,225,.12),rgba(40,71,120,.075));border-color:#b3d5ff24;box-shadow:inset 0 1px 0 #e4f3ff22,inset 0 -1px 0 #adcfff0c,0 13px 30px #00000044}
+.hero{background:radial-gradient(ellipse at 98% 0%,#4986d32a,transparent 58%),linear-gradient(145deg,#172e4ed0,#091526c4)}
+.ring:before{background:linear-gradient(135deg,#193453,#0b182c)}
+.rail{background:#060d19ae}
+.dialog{background:linear-gradient(145deg,#132239fa,#07101efa)}
+.dialog-head{background:#101d31ed}.dialog-foot{background:#0b1525f5}
+select option{background:#111c2c}
+@media(max-width:720px){#bottom{background:linear-gradient(150deg,#405f8852,#13243bc9 60%,#070d19db);box-shadow:0 13px 40px #000a,inset 0 1px 1px #e6f4ff4a}}
+
+/* Game Library: compact modules, no split words. */
+.brand{font-size:clamp(17px,1.65vw,24px);white-space:nowrap;letter-spacing:-.025em}
+.brandmark{flex:none}
+.brand>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-name,.game-meta span,.list-content h3,.list-content p,.rank-item button span,.detail-banner h1,.detail-banner h2,.settings-line p,.field label,.detail-tabs button,.goal-row-title,.history-title,.collection-name,.group-game span{overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
+.game-name{overflow:hidden;text-overflow:ellipsis}
+.field label,.list-content h3,.rank-item button span,.goal-row-title,.history-title,.collection-name{overflow:hidden;text-overflow:ellipsis}
+.detail-tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .btn{max-width:100%;margin-right:4px}
+.section-title>select{width:auto;max-width:45%;flex-shrink:0;min-height:38px;font-size:14px;padding-block:8px}
+.section-title>h2{min-width:0;overflow-wrap:normal;word-break:normal}
+.tiny{height:34px;width:34px;min-width:34px;border-radius:11px;flex-shrink:0}
+.tiny svg{width:17px;height:17px}
+.spaced{margin-top:16px}
+.empty-note{padding:14px 0 0}
+.goal-controls>select{flex:1 1 145px;width:auto;min-width:0}
+.goal-controls>.btn{flex:0 1 auto;white-space:normal}
+.goal-summary{display:flex;align-items:baseline;gap:12px;margin:17px 0 6px;flex-wrap:wrap}
+.goal-summary strong{font-size:26px;letter-spacing:-.04em}
+.goal-summary span{font-size:13px;color:var(--muted)}
+.goal-progress{height:7px;margin-bottom:12px}
+.goal-list{display:grid;gap:8px;margin-top:12px}
+.goal-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.goal-row:last-child{border:0}
+.goal-game{display:flex;align-items:center;gap:11px;width:100%;min-width:0;flex:1;border:0;background:none;text-align:left;padding:0}
+.goal-game .cover{width:48px;flex:none;border-radius:9px}
+.goal-copy{min-width:0;display:grid;gap:3px;justify-items:start;flex:1}
+.goal-row-title{max-width:100%;font-size:15px;line-height:1.3}
+.goal-copy .tag{font-size:11px}
+.collection-panel{margin-bottom:25px}
+.collection-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.collection-tile{min-width:0;position:relative;border-radius:19px;padding:0;overflow:hidden}
+.collection-tile.selected{border-color:#8ecaff9a;box-shadow:inset 0 0 0 1px #8ecaff33}
+.collection-open{display:grid;gap:4px;text-align:left;background:none;border:0;border-radius:inherit;width:100%;padding:12px;min-width:0}
+.collection-art{display:flex;align-items:center;gap:4px;height:68px;overflow:hidden;border-radius:10px;background:#a0c8ff08}
+.collection-art .cover{width:40px;flex:0 0 40px;border-radius:6px;box-shadow:none}
+.collection-placeholder{flex:1;text-align:center;color:#8ab9ee;display:grid;place-items:center}
+.collection-placeholder svg{width:28px;height:28px}
+.collection-name{font-size:15px;line-height:1.25;max-width:100%;display:block}
+.collection-edit{position:absolute;right:7px;top:7px;background:#07101de8;z-index:2}
+.group-game-list{display:grid;gap:7px;margin-top:12px;max-height:45dvh;overflow-y:auto;overflow-x:hidden}
+.group-game{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:11px;background:#a0c8ff08;min-width:0;cursor:pointer}
+.group-game[hidden]{display:none}
+.group-game input[type=checkbox],.group-tag input[type=checkbox]{width:19px;height:19px;min-height:0;flex:0 0 19px;accent-color:#83beff}
+.group-game .cover{width:32px;flex:none;border-radius:5px}
+.group-game span{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.inline-collection-list{display:flex;gap:7px;flex-wrap:wrap}
+.group-tag{display:inline-flex!important;align-items:center;gap:6px;padding:5px 9px;border-radius:10px;background:#a0c8ff0d;border:1px solid var(--line);max-width:100%}
+.group-tag span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.comparison-gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.comparison-gaps>div{border:1px solid var(--line);border-radius:14px;display:grid;gap:4px;padding:12px;text-align:center;background:#a0c8ff0b}
+.comparison-gaps span{font-size:13px;color:var(--muted)}
+.comparison-gaps strong{font-size:20px;letter-spacing:-.03em}
+.random-reveal{text-align:center;padding:24px 12px;display:grid;place-items:center;gap:12px;min-width:0}
+.random-reveal .cover{width:min(165px,60%);border-radius:15px;animation:arrive .3s ease}
+.random-reveal h2{overflow:hidden;text-overflow:ellipsis;max-width:100%;word-break:normal;overflow-wrap:normal}
+.history-month{margin-bottom:18px}
+.history-month>h3{margin:0 0 9px 5px;text-transform:capitalize;color:#b9d1ea;font-size:14px}
+.history-list{padding:8px 13px}
+.history-row{display:flex;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;gap:11px;padding:10px 0;min-width:0}
+.history-row:last-child{border-bottom:0}
+.history-day{width:25px;flex:none;font-weight:650;font-size:16px;color:#a8c8ed}
+.history-row .cover{width:42px;flex:none;border-radius:7px}
+.history-copy{display:grid;gap:3px;flex:1;min-width:0}
+.history-title{font-size:14px;max-width:100%}
+.history-icon{color:#93caff;flex:none}
+.annual-chart{margin-top:12px}
+.annual-ranks{margin-top:12px}
+.stack-month{display:flex;flex-direction:column;overflow:hidden;border-radius:5px 5px 2px 2px;width:100%;max-width:26px;min-height:3px;background:#8db7ec18}
+.story-bar{background:linear-gradient(0deg,#447bd4,#90c6ff)}
+.full-bar{background:linear-gradient(0deg,#c59b4f,#ffe0a2)}
+.chart-legend{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.chart-legend span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chart-legend i{width:9px;height:9px;border-radius:3px;background:#90c6ff}
+.chart-legend span:nth-child(2) i{background:#ffcf80}
+@media(max-width:720px){
+  .mobile-brand .brand{font-size:21px}
+  .collection-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .collection-open{padding:11px}
+  .collection-art{height:62px}
+  .hero .btn{font-size:12px;white-space:normal;gap:5px;margin-top:8px}
+  .hero .btn svg{width:17px;height:17px}
+  .goal-controls>.btn{font-size:12px;min-height:40px}
+  .goal-controls>select{font-size:14px}
+  .history-list{padding:6px 10px}
+  .history-row{gap:8px}
+  .history-day{width:23px}
+}
+
+/* One title, multiple storefronts or console copies. */
+.versions-section{padding:15px 13px;border:1px solid var(--line);border-radius:18px;background:#a0c8ff08}
+.versions-section>h3{margin-bottom:12px}
+.copy-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:0 0 16px}
+.copy-tab{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:4px;padding:10px 11px;background:#a2c9ff0a;min-width:0;min-height:63px}
+.copy-tab strong{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-tab span{font-size:12px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-tab.active{background:#83b8ff29;border-color:#a1d0ff6b}
+.copy-tab.active strong{color:#d8eaff}
+.copy-tab.add-copy{align-items:center;text-align:center;border-style:dashed;color:#acd8ff}
+.copy-tab.add-copy span{white-space:normal;line-height:1.2;color:#acd8ff}
+.version-fields{gap:14px 10px}
+.version-fields .field:has(#f_platform),.version-fields .field:has(#f_edition){grid-column:1/-1}
+.version-remove{margin-top:13px}
+.version-shared{margin-top:17px}
+@media(max-width:720px){.versions-section{padding:12px 10px}.copy-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.copy-tab{padding:9px;min-height:58px}.version-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style></head>
+<body><div class="ambient"></div><div id="shell"><aside class="rail" id="rail"></aside><main id="main"><div class="glass empty" id="boot-state" style="margin-top:24px"><h3>Game Library</h3><p id="boot-message">Chargement de la collection…</p><noscript>Active JavaScript dans Safari pour ouvrir Game Library.</noscript></div></main></div><nav id="bottom"></nav><div id="overlay" class="overlay hidden"></div><div id="toast" role="status"></div><input type="file" id="fileInput" accept=".json,.csv" hidden><input type="file" id="photoInput" accept="image/*" hidden><script>
+window.addEventListener("error", function(event) {
+  var status = document.getElementById("boot-message");
+  if (status && event.message) status.textContent = "Le démarrage a échoué. Actualise la page. Si le problème persiste, envoie une capture de ce message : " + event.message;
+});
+</script>
+<script>
+/* Catalogue initial: application IDs used only for official Steam cover URLs. Other titles are manual. */
+const CATALOG = [
+["Assassin's Creed III Remastered",911400,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Unravel",1225560,"Unravel","Xbox,PC,PlayStation"],["Unravel Two",1225570,"Unravel","Xbox,PC,PlayStation,Switch"],["Hollow Knight",367520,"Hollow Knight","Xbox,PC,PlayStation,Switch"],["Hollow Knight: Silksong",1030300,"Hollow Knight","Xbox,PC,PlayStation,Switch"],["Clair Obscur: Expedition 33",1903340,"","Xbox,PC,PlayStation"],["Stray",1332010,"","Xbox,PC,PlayStation,Switch"],["Outer Wilds",753640,"","Xbox,PC,PlayStation,Switch"],["The Past Within",1515210,"Rusty Lake","PC,Switch"],["A Way Out",1222700,"","Xbox,PC,PlayStation"],["Delta Force",2507950,"","PC,Xbox,PlayStation"],["Detroit: Become Human",1222140,"","PC,PlayStation"],["Cuphead",268910,"Cuphead","Xbox,PC,PlayStation,Switch"],["HITMAN World of Assassination",1659040,"Hitman","Xbox,PC,PlayStation,Switch"],["Assassin's Creed",15100,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed II",33230,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Assassin's Creed Brotherhood",48190,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Assassin's Creed Revelations",201870,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Assassin's Creed IV Black Flag",242050,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Assassin's Creed Rogue",311560,"Assassin's Creed","Xbox,PC,PlayStation,Switch"],["Assassin's Creed Unity",289650,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Syndicate",368500,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Origins",582160,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Odyssey",812140,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Valhalla",2208920,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Mirage",3035570,"Assassin's Creed","Xbox,PC,PlayStation"],["Assassin's Creed Shadows",3159330,"Assassin's Creed","Xbox,PC,PlayStation"],["Red Dead Redemption 2",1174180,"Red Dead Redemption","Xbox,PC,PlayStation"],["Red Dead Redemption",2668510,"Red Dead Redemption","Xbox,PC,PlayStation,Switch"],["Cyberpunk 2077",1091500,"","Xbox,PC,PlayStation,Switch"],["The Witcher 3: Wild Hunt",292030,"The Witcher","Xbox,PC,PlayStation,Switch"],["The Witcher 2",20920,"The Witcher","Xbox,PC"],["Elden Ring",1245620,"","Xbox,PC,PlayStation"],["Dark Souls III",374320,"Dark Souls","Xbox,PC,PlayStation"],["Dark Souls Remastered",570940,"Dark Souls","Xbox,PC,PlayStation,Switch"],["Dark Souls II: Scholar of the First Sin",335300,"Dark Souls","Xbox,PC,PlayStation"],["Sekiro: Shadows Die Twice",814380,"","Xbox,PC,PlayStation"],["It Takes Two",1426210,"","Xbox,PC,PlayStation,Switch"],["Split Fiction",2001120,"","Xbox,PC,PlayStation,Switch"],["Portal",400,"Portal","Xbox,PC,Switch"],["Portal 2",620,"Portal","Xbox,PC,Switch"],["Half-Life",70,"Half-Life","PC"],["Half-Life 2",220,"Half-Life","PC,Xbox"],["Celeste",504230,"","Xbox,PC,PlayStation,Switch"],["Hades",1145360,"Hades","Xbox,PC,PlayStation,Switch"],["Hades II",1145350,"Hades","PC,Switch"],["Stardew Valley",413150,"","Xbox,PC,PlayStation,Switch"],["Terraria",105600,"","Xbox,PC,PlayStation,Switch"],["Ori and the Blind Forest",387290,"Ori","Xbox,PC,Switch"],["Ori and the Will of the Wisps",1057090,"Ori","Xbox,PC,Switch"],["Dead Cells",588650,"","Xbox,PC,PlayStation,Switch"],["Subnautica",264710,"Subnautica","Xbox,PC,PlayStation,Switch"],["Subnautica: Below Zero",848450,"Subnautica","Xbox,PC,PlayStation,Switch"],["No Man's Sky",275850,"","Xbox,PC,PlayStation,Switch"],["Firewatch",383870,"","Xbox,PC,PlayStation,Switch"],["What Remains of Edith Finch",501300,"","Xbox,PC,PlayStation,Switch"],["Life is Strange",319630,"Life is Strange","Xbox,PC,PlayStation"],["Life is Strange 2",532210,"Life is Strange","Xbox,PC,PlayStation,Switch"],["The Walking Dead",207610,"The Walking Dead","Xbox,PC,PlayStation"],["The Last of Us Part I",1888930,"The Last of Us","PC,PlayStation"],["God of War",1593500,"God of War","PC,PlayStation"],["God of War Ragnarök",2322010,"God of War","PC,PlayStation"],["Marvel's Spider-Man Remastered",1817070,"Marvel's Spider-Man","PC,PlayStation"],["Marvel's Spider-Man: Miles Morales",1817190,"Marvel's Spider-Man","PC,PlayStation"],["Star Wars Jedi: Fallen Order",1172380,"Star Wars","Xbox,PC,PlayStation"],["Star Wars Jedi: Survivor",1774580,"Star Wars","Xbox,PC,PlayStation"],["Star Wars Battlefront II",1237950,"Star Wars","Xbox,PC,PlayStation"],["LEGO Star Wars: The Skywalker Saga",920210,"Star Wars","Xbox,PC,PlayStation,Switch"],["Star Wars: Knights of the Old Republic",32370,"Star Wars","Xbox,PC,Switch"],["Star Wars: The Force Unleashed",32430,"Star Wars","Xbox,PC,PlayStation,Switch"],["Far Cry 3",220240,"Far Cry","Xbox,PC,PlayStation"],["Far Cry 4",298110,"Far Cry","Xbox,PC,PlayStation"],["Far Cry 5",552520,"Far Cry","Xbox,PC,PlayStation"],["Far Cry 6",2369390,"Far Cry","Xbox,PC,PlayStation"],["Grand Theft Auto V",271590,"Grand Theft Auto","Xbox,PC,PlayStation"],["Grand Theft Auto IV",12210,"Grand Theft Auto","Xbox,PC,PlayStation"],["Kingdom Come: Deliverance",379430,"Kingdom Come","Xbox,PC,PlayStation,Switch"],["Kingdom Come: Deliverance II",1771300,"Kingdom Come","Xbox,PC,PlayStation"],["DOOM",379720,"DOOM","Xbox,PC,PlayStation,Switch"],["DOOM Eternal",782330,"DOOM","Xbox,PC,PlayStation,Switch"],["Alien: Isolation",214490,"Alien","Xbox,PC,PlayStation,Switch"],["Outlast",238320,"Outlast","Xbox,PC,PlayStation,Switch"],["Outlast 2",414700,"Outlast","Xbox,PC,PlayStation,Switch"],["Resident Evil 2",883710,"Resident Evil","Xbox,PC,PlayStation"],["Resident Evil 4",2050650,"Resident Evil","Xbox,PC,PlayStation"],["Forza Horizon 5",1551360,"Forza","Xbox,PC,PlayStation"],["Forza Horizon 4",1293830,"Forza","Xbox,PC"],["Minecraft",0,"Minecraft","Xbox,PC,PlayStation,Switch"],["The Legend of Zelda: Breath of the Wild",0,"The Legend of Zelda","Switch"],["The Legend of Zelda: Tears of the Kingdom",0,"The Legend of Zelda","Switch"],["The Legend of Zelda: Link's Awakening",0,"The Legend of Zelda","Switch"],["Super Mario Bros. Wonder",0,"Super Mario","Switch"],["Super Mario Odyssey",0,"Super Mario","Switch"],["Mario Kart 8 Deluxe",0,"Mario Kart","Switch"],["Super Smash Bros. Ultimate",0,"Super Smash Bros.","Switch"],["Metroid Dread",0,"Metroid","Switch"],["Animal Crossing: New Horizons",0,"Animal Crossing","Switch"],["Splatoon 3",0,"Splatoon","Switch"],["Pokémon Legends: Arceus",0,"Pokémon","Switch"],["Sneak Out",0,"","PC"]
+].map(([title,steam,saga,platforms])=>({title,steam,saga,platforms:platforms.split(","),image:steam?"https://cdn.cloudflare.steamstatic.com/steam/apps/"+steam+"/library_600x900.jpg":""}));
+
+</script><script>
+"use strict";
+// Personal collections are imported locally from a JSON backup.
+// Each entry becomes an ordinary editable collection record.
+const EXCEL_TITLES = [];
+// Exact aliases, used for matching without replacing existing personal titles.
+const TITLE_ALIASES = [
+["It Takes Two","It's Take Two","Its Take Two"],["Hollow Knight: Silksong","Hollow Knight Silksong"],["Clair Obscur: Expedition 33","Clair Obscure Expédition 33"],["Delta Force","Delta Force : Hawk Ops","Delta Force Hawk Ops"],["Detroit: Become Human","Detroit Become Humain"],["Star Wars Jedi: Survivor","Jedi Survivor","Star Wars Jedi : Survivor"],["Marvel's Spider-Man 2","Spiderman 2","Spider-Man 2"],["Mortal Kombat 11 Ultimate","Mortal Combat 11 Ultimate"],["Apex Legends","Apex"],["Assetto Corsa","Asseto Corsa"],["Grand Theft Auto VI","GTA VI"],["Portal","Portal I"],["Portal 2","Portal II"],["God of War Ragnarök","God Of War Ragnarok"],["The Witcher 3: Wild Hunt","The Witchern 3 :Wild Hunt","The Witcher III","The Witcher 3"],["Sea of Thieves","Sea Of Theises"],["DOOM: The Dark Ages","Doom Dark Age"],["We Were Here","We Were Hear"],["We Were Here Together","We Were Hear Together"],["HITMAN World of Assassination","Hitman 3","Hitman III"],["Lies of P","Life Of P"],["Tiny Glade","Tinyglade"],["Sekiro: Shadows Die Twice","Sheikiro : Shadows Die Twice"],["Uncharted 4: A Thief's End","Uncharted 4 : A Tief's End"],["Unravel","Unravel I"],["Unravel Two","Unravel II","Unravel 2"],["Star Citizen","Starcitizen"],["Cursed Companion","Cursed Compagion"],["Marvel's Spider-Man Remastered","Spiderman","Spider-Man"],["Marvel's Spider-Man: Miles Morales","Spiderman : Miles Morales"],["ARC Raiders","Arc Riders"],["Donkey Kong Bananza","Donkex Kong Bananza"],["Minecraft","Mincraft"],["The Legend of Zelda: Breath of the Wild","Zelda . Breath of the Wild","Zelda Breath of the Wild"],["Ghost of Yōtei","Gost of Yotei","Ghost of Yotei"],["Control Resonant","Contrôle Resonant"],["Hogwarts Legacy","Hogward Legacy"],["Cult of the Lamb","Cult of teh Land"],["Little Nightmares","Little Nithmere"],["Super Mario Odyssey","Mario Odyssey"],["Dark Souls III","Dark Souls 3"],["Dark Souls I","Dark Souls 1"],["Dark Souls II","Dark Souls 2"]
+];
+const rawTitleKey=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const titleAliases=new Map(TITLE_ALIASES.flatMap(([canonical,...names])=>[canonical,...names].map(t=>[rawTitleKey(t),rawTitleKey(canonical)])));
+function titleKey(t){const raw=rawTitleKey(t);return titleAliases.get(raw)||raw}
+function findCatalogTitle(t){return CATALOG.find(x=>titleKey(x.title)===titleKey(t))}
+function inferSaga(title){
+  const groups=[["Assassin's Creed","Assassin's Creed"],["Star Wars","Star Wars"],["Halo","Halo"],["Marvel's Spider-Man","Marvel's Spider-Man"],["The Witcher","The Witcher"],["Subnautica","Subnautica"],["Red Dead Redemption","Red Dead Redemption"],["Call of Duty","Call of Duty"],["Dark Souls","Dark Souls"],["Batman: Arkham","Batman: Arkham"],["The Last of Us","The Last of Us"],["Grounded","Grounded"],["We Were Here","We Were Here"],["Moving Out","Moving Out"],["Overcooked","Overcooked"],["Portal","Portal"],["Ghost of","Ghost"],["DOOM","DOOM"]];
+  return groups.find(([prefix])=>title.startsWith(prefix))?.[1]||"";
+}
+function importExcelList(data){
+  if(data.importedExcel20261228)return 0;
+  let seen=new Set(data.games.map(g=>titleKey(g.title))),added=0;
+  for(const title of EXCEL_TITLES){
+    let key=titleKey(title);if(seen.has(key))continue;
+    const item=findCatalogTitle(title);
+    data.games.push(createGame(item||{title,saga:inferSaga(title)},{title,platform:"À préciser",possession:"À préciser",status:"Pas commencé"}));
+    seen.add(key);added++;
+  }
+  data.importedExcel20261228=true;
+  return added;
+}
+// All requested titles can also be found via the manual catalogue.
+for(const title of EXCEL_TITLES){if(!findCatalogTitle(title))CATALOG.push({title,steam:0,saga:inferSaga(title),platforms:[],image:""})}
+
+</script><script>
+"use strict";
+const COPY_FIELDS=["platform","edition","possession","status","hours","price","startDate","endDate","fullDate","lastDate","baseDone","baseTotal","dlcDone","dlcTotal","tasks"];
+const COPY_PROGRESS_FIELDS=new Set(COPY_FIELDS);
+const COMPLETED_STATUSES=["Histoire terminée","Jeu de base à 100 %","100 % avec les DLC"];
+const STATUS_LEVEL={"Abandonné":0,"Pas commencé":1,"En pause":2,"En cours":3,"Histoire terminée":4,"Jeu de base à 100 %":5,"100 % avec les DLC":6};
+let activeCopy=0;
+function makeCopy(extra={}){return {id:uid(),platform:"À préciser",edition:"",possession:"À préciser",status:"Pas commencé",hours:null,price:null,startDate:"",endDate:"",fullDate:"",lastDate:"",baseDone:null,baseTotal:null,dlcDone:null,dlcTotal:null,tasks:[],...extra}}
+function normalizeCopy(c={}){
+  const copy=makeCopy({...c});
+  copy.platform=PLATFORMS.includes(copy.platform)?copy.platform:"À préciser";
+  copy.possession=POSSESSION.includes(copy.possession)?copy.possession:"À préciser";
+  copy.status=STATUSES.includes(copy.status)?copy.status:"Pas commencé";
+  copy.edition=String(copy.edition||"");
+  copy.tasks=Array.isArray(copy.tasks)?copy.tasks:[];
+  return copy;
+}
+function allCopies(g){return [g,...(Array.isArray(g.copies)?g.copies:[])]}
+function selectedCopy(g=draft){return allCopies(g)[activeCopy]||g}
+function normalizeCopies(data){
+  for(const g of data.games){g.copies=Array.isArray(g.copies)?g.copies.filter(c=>c&&typeof c==="object").map(c=>normalizeCopy(c)):[];g.edition ||= "";if(!PLATFORMS.includes(g.platform))g.platform="À préciser"}
+}
+function actualCopy(g){return Object.fromEntries(COPY_FIELDS.map(k=>[k,structuredClone(g[k]??(k==="tasks"?[]:null))]))}
+function singleIsFull(c){const p=singleCompletion(c);return c.status==="100 % avec les DLC"||(c.status==="Jeu de base à 100 %"&&!(num(c.dlcTotal)>0)&&!(c.tasks||[]).some(t=>(t.scope||(t.group==="Jeu de base"?"base":"dlc"))==="dlc"))||(p.total>0&&p.done>=p.total&&p.known)}
+function singleIsFinished(c){return COMPLETED_STATUSES.includes(c.status)||singleIsFull(c)}
+function statusForCopy(c){if(singleIsFull(c))return "100 % avec les DLC";return c.status||"Pas commencé"}
+function gameStatus(g){return allCopies(g).map(c=>singleIsFull(c)&&!COMPLETED_STATUSES.includes(c.status)?"100 % avec les DLC":c.status||"Pas commencé").reduce((best,s)=>STATUS_LEVEL[s]>STATUS_LEVEL[best]?s:best,"Abandonné")}
+function copyHasPlatform(c,p){return c.platform===p||(p==="PC"&&["Steam","Epic Games","GOG","Ubisoft Connect","EA app","Battle.net","Microsoft Store"].includes(c.platform))}
+function gamePlatform(g,p){return p==="Tous"||allCopies(g).some(c=>copyHasPlatform(c,p))}
+function gamePos(g,p){return allCopies(g).some(c=>c.possession===p)}
+function gameAccessible(g){return allCopies(g).some(c=>["Possédé","Abonnement","Emprunté"].includes(c.possession))}
+function displayPlatform(g){let p=[...new Set(allCopies(g).map(c=>c.platform).filter(v=>v&&v!=="À préciser"))];return p.length>1?p.length+" plateformes":p[0]||"À préciser"}
+function gameAmount(g,key){let a=allCopies(g).map(c=>num(c[key])).filter(v=>v!==null);return a.length?a.reduce((a,b)=>a+b,0):null}
+function gameDate(g,target){let eligible=allCopies(g).filter(c=>target==="full"?(singleIsFull(c)||c.status==="Jeu de base à 100 %"):singleIsFinished(c)),field=target==="full"?"fullDate":"endDate";return eligible.map(c=>c[field]).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort()[0]||""}
+function mostRecent(g){return allCopies(g).map(c=>c.lastDate||"").sort().pop()||g.addedAt||""}
+function bestCompletion(g){
+  let list=allCopies(g).map(c=>({p:singleCompletion(c),full:singleIsFull(c)}));
+  list.sort((a,b)=>Number(b.full)-Number(a.full)||(b.p.p??-1)-(a.p.p??-1)||Number(b.p.known)-Number(a.p.known)||b.p.done-a.p.done);
+  const x=list[0];return x.full?{...x.p,p:100,known:true}:x.p;
+}
+function copySelector(g){
+  const copies=allCopies(g);
+  return '<div class="copy-tabs">'+copies.map((c,i)=>'<button type="button" class="copy-tab '+(i===activeCopy?"active":"")+'" data-action="copy-select" data-id="'+i+'"><strong>'+esc(c.platform==="À préciser"?"Exemplaire "+(i+1):c.platform)+'</strong><span>'+esc(c.edition?c.edition:c.status)+'</span></button>').join("")+'<button type="button" class="copy-tab add-copy" data-action="copy-add">'+ico("plus")+'<span>Ajouter un exemplaire</span></button></div>';
+}
+function copyEditor(g){
+  let c=selectedCopy(g);
+  return '<div class="detail-section versions-section"><h3>Mes exemplaires</h3>'+copySelector(g)+'<div class="formgrid version-fields">'+field("platform","Plateforme / boutique",c.platform,"text",{options:PLATFORMS})+field("edition","Édition ou précision (facultatif)",c.edition)+field("possession","Possession",c.possession,"text",{options:POSSESSION})+field("status","Progression",c.status,"text",{options:STATUSES})+field("hours","Heures de jeu",c.hours,"number",{step:.1})+field("price","Prix payé (CHF)",c.price,"number",{step:.05})+field("startDate","Date de début",c.startDate,"date")+field("endDate","Histoire terminée le",c.endDate,"date")+field("fullDate","100 % atteint le",c.fullDate,"date")+field("lastDate","Dernière session",c.lastDate,"date")+'</div>'+(allCopies(g).length>1?'<button class="btn danger small version-remove" data-action="copy-remove">'+ico("trash")+' Retirer cet exemplaire</button>':"")+'</div>';
+}
+function syncCopyDates(g,prior){
+  const previous=prior?allCopies(prior):[];
+  for(let i=0;i<allCopies(g).length;i++){
+    let c=allCopies(g)[i],old=i===0?prior:previous.find(x=>x.id===c.id);
+    if(singleIsFinished(c)&&!c.endDate&&(!old||!singleIsFinished(old)))c.endDate=today();
+    if((singleIsFull(c)||c.status==="Jeu de base à 100 %")&&!c.fullDate&&(!old||!(singleIsFull(old)||old.status==="Jeu de base à 100 %")))c.fullDate=today();
+    if(c.status==="En cours"&&!c.startDate)c.startDate=today();
+  }
+}
+function invalidCopy(g){return allCopies(g).some(c=>(num(c.baseTotal)!==null&&num(c.baseDone)!==null&&+c.baseDone>+c.baseTotal)||(num(c.dlcTotal)!==null&&num(c.dlcDone)!==null&&+c.dlcDone>+c.dlcTotal))}
+function copyAction(a,id){
+  if(!draft||modal!=="game")return false;
+  if(a==="copy-select"){activeCopy=clamp(Number(id)||0,0,allCopies(draft).length-1);showDetail();return true}
+  if(a==="copy-add"){draft.copies ||= [];draft.copies.push(makeCopy());activeCopy=draft.copies.length;detailTab="overview";showDetail();return true}
+  if(a==="copy-remove"){
+    if(allCopies(draft).length<=1)return true;
+    if(!confirm("Retirer cet exemplaire ? Le jeu restera dans ta bibliothèque."))return true;
+    if(activeCopy===0){const next=draft.copies.shift();for(const k of COPY_FIELDS)draft[k]=structuredClone(next[k])}
+    else draft.copies.splice(activeCopy-1,1);
+    activeCopy=0;showDetail();return true;
+  }
+  return false;
+}
+function isBlankPrimary(g){return g.platform==="À préciser"&&g.possession==="À préciser"&&g.status==="Pas commencé"&&!g.edition&&g.hours==null&&g.price==null&&g.baseDone==null&&g.baseTotal==null&&g.dlcDone==null&&g.dlcTotal==null&&!(g.tasks||[]).length&&!g.startDate&&!g.endDate&&!g.fullDate&&!g.lastDate}
+function joinCopy(existing,copy){
+  const c=normalizeCopy({...actualCopy(copy),id:uid()});
+  if(isBlankPrimary(existing)){for(const k of COPY_FIELDS)existing[k]=structuredClone(c[k]);return}
+  existing.copies ||= [];existing.copies.push(c);
+}
+function mergeNewEntry(existing,newEntry){
+  // Preserve shared personal information; add each platform as its own record.
+  joinCopy(existing,newEntry);
+  for(const c of newEntry.copies||[])joinCopy(existing,c);
+  if(!existing.image&&newEntry.image)existing.image=newEntry.image;
+  if(!existing.saga&&newEntry.saga)existing.saga=newEntry.saga;
+  if(!existing.genre&&newEntry.genre)existing.genre=newEntry.genre;
+  if(!existing.note&&newEntry.note)existing.note=newEntry.note;
+  if(!Object.keys(existing.ratings||{}).length&&Object.keys(newEntry.ratings||{}).length)existing.ratings=structuredClone(newEntry.ratings);
+  if(existing.manualRating==null&&newEntry.manualRating!=null)existing.manualRating=newEntry.manualRating;
+  existing.favorite ||= !!newEntry.favorite;
+}
+function mergeExistingTitles(data){
+  const found=new Map(),redirect=new Map(),unique=[];
+  for(const g of data.games){const key=titleKey(g.title);if(!found.has(key)){found.set(key,g);unique.push(g)}else{let old=found.get(key);mergeNewEntry(old,g);redirect.set(g.id,old.id)}}
+  if(!redirect.size)return;
+  data.games=unique;
+  for(const c of data.collections||[])c.gameIds=[...new Set(c.gameIds.map(id=>redirect.get(id)||id))];
+  for(const goal of data.goals||[])goal.gameId=redirect.get(goal.gameId)||goal.gameId;
+  data.goals=[...new Map((data.goals||[]).map(g=>[g.gameId+"|"+g.period+"|"+g.target,g])).values()];
+}
+
+</script><script>
+"use strict";
+
+// Small, local-first additions to the existing collection schema.
+function normalizeExtras(data) {
+  const ids=new Set(data.games.map(g=>String(g.id)));
+  data.collections=Array.isArray(data.collections)?data.collections.filter(c=>c&&typeof c.name==="string"&&c.name.trim()).map(c=>({id:String(c.id||uid()),name:c.name.trim().slice(0,70),gameIds:[...new Set((Array.isArray(c.gameIds)?c.gameIds:[]).map(String).filter(id=>ids.has(id)))]})):[];
+  data.goals=Array.isArray(data.goals)?data.goals.filter(g=>g&&ids.has(String(g.gameId))&&/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/.test(g.period)).map(g=>({id:String(g.id||uid()),gameId:String(g.gameId),period:g.period,target:g.target==="full"?"full":"story"})):[];
+  return data;
+}
+const currentMonth=()=>today().slice(0,7);
+const currentYear=()=>today().slice(0,4);
+let filterGenre="Toutes",filterGroup="all",goalPeriod=null,rngLast="",rngFilter="all",annualYear=new Date().getFullYear(),historyFilter="all";
+const extrasButton=(action,label,icon="plus",additional="")=>'<button class="btn small secondary" data-action="'+action+'" '+additional+'>'+ico(icon)+' '+esc(label)+'</button>';
+const uniqueValues=(field)=>[...new Set(db.games.map(g=>String(g[field]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+function goalStatus(goal,g){
+  let date=gameDate(g,goal.target);
+  let completed=goal.target==="full"?isFull(g)||gameStatus(g)==="Jeu de base à 100 %":isFinished(g);
+  if(!completed)return {label:"À faire",done:false};
+  if(!date)return {label:"Date à préciser",done:false};
+  if(date.startsWith(goal.period))return {label:"Réalisé",done:true};
+  return {label:"Hors période",done:false};
+}
+function periodName(p){return p.length===4?p:new Date(+p.slice(0,4),+p.slice(5,7)-1,1).toLocaleDateString("fr-CH",{month:"long",year:"numeric"})}
+function goalPanel(){
+  const period=goalPeriod||currentMonth(),goals=db.goals.filter(o=>o.period===period).map(o=>({o,g:db.games.find(g=>g.id===o.gameId)})).filter(x=>x.g),done=goals.filter(({o,g})=>goalStatus(o,g).done).length;
+  return '<section class="section"><div class="section-title"><h2>Mes objectifs</h2>'+extrasButton("goal-new","Ajouter","plus")+'</div><div class="glass panel"><div class="row-flex goal-controls"><select aria-label="Période des objectifs" id="goalPeriod">'+options([...new Set([currentMonth(),currentYear(),period,...db.goals.map(o=>o.period)])].sort((a,b)=>b.localeCompare(a)),period).replace(/>(\d{4}-\d{2})<\/option>/g,(_,p)=>'>'+periodName(p)+'</option>')+'</select>'+extrasButton("goal-period","Choisir une période","calendar")+'</div><div class="goal-summary"><strong>'+done+' / '+goals.length+'</strong><span>objectifs réalisés · '+esc(periodName(period))+'</span></div><div class="progress goal-progress"><div style="width:'+(goals.length?100*done/goals.length:0)+'%"></div></div>'+(goals.length?'<div class="goal-list">'+goals.map(({o,g})=>{let s=goalStatus(o,g);return '<div class="goal-row"><button class="goal-game" data-action="game" data-id="'+esc(g.id)+'">'+cover(g,isFull(g))+'<div class="goal-copy"><strong class="goal-row-title">'+esc(g.title)+'</strong><span class="caption">'+(o.target==="full"?"100 %":"Terminer l’histoire")+'</span><span class="tag '+(s.done?"green":"")+'">'+esc(s.label)+'</span></div></button><button class="iconbtn tiny" data-action="goal-edit" data-id="'+esc(o.id)+'" aria-label="Modifier l’objectif">'+ico("edit")+'</button></div>'}).join("")+'</div>':'<p class="caption empty-note">Aucun objectif pour cette période.</p>')+'</div></section>';
+}
+function periodFields(prefix,p){
+  const years=Array.from({length:9},(_,i)=>String(new Date().getFullYear()-3+i)),year=p.slice(0,4),months=Array.from({length:12},(_,i)=>String(i+1).padStart(2,"0"));
+  return '<div class="formgrid"><div class="field"><label for="'+prefix+'Year">Année</label><select id="'+prefix+'Year">'+options([...new Set([...years,year])].sort(),year)+'</select></div><div class="field"><label for="'+prefix+'Month">Période</label><select id="'+prefix+'Month"><option value="" '+(p.length===4?"selected":"")+'>Année entière</option>'+months.map(m=>'<option value="'+m+'" '+(m===p.slice(5)?"selected":"")+'>'+new Date(2024,+m-1,1).toLocaleDateString("fr-CH",{month:"long"})+'</option>').join("")+'</select></div></div>';
+}
+const readPeriod=prefix=>$(prefix+"Year").value+($(prefix+"Month").value?"-"+$(prefix+"Month").value:"");
+function showGoalPeriod(){modal="goal-period";draft=null;showModal("Période des objectifs",periodFields("period",goalPeriod||currentMonth()),extrasButton("close","Annuler","x")+'<button class="btn primary" data-action="goal-period-save">Afficher</button>')}
+function showGoal(id=""){
+  const old=db.goals.find(o=>o.id===id);modal="goal";draft=null;
+  const games=[...db.games].sort((a,b)=>a.title.localeCompare(b.title,"fr"));
+  if(!games.length){showModal("Nouvel objectif",'<p>Ajoute d’abord un jeu à ta collection.</p>',extrasButton("add","Ajouter un jeu"));return}
+  showModal(old?"Modifier l’objectif":"Nouvel objectif",'<div class="field"><label for="goalGame">Jeu</label><select id="goalGame">'+games.map(g=>'<option value="'+esc(g.id)+'" '+(old&&g.id===old.gameId?"selected":"")+'>'+esc(g.title)+'</option>').join("")+'</select></div><div class="field spaced"><label for="goalTarget">Objectif</label><select id="goalTarget"><option value="story" '+(old?.target!=="full"?"selected":"")+'>Terminer l’histoire</option><option value="full" '+(old?.target==="full"?"selected":"")+'>Atteindre 100 %</option></select></div><div class="spaced">'+periodFields("goal",old?.period||goalPeriod||currentMonth())+'</div>',(old?extrasButton("goal-delete","Supprimer","trash",'data-id="'+esc(old.id)+'"'):"")+'<button class="btn primary" data-action="goal-save" data-id="'+esc(id)+'">Enregistrer</button>');
+}
+function saveGoal(id){
+  const gameId=$("goalGame").value,period=readPeriod("goal"),target=$("goalTarget").value;
+  if(!db.games.some(g=>g.id===gameId))return;
+  if(db.goals.some(o=>o.id!==id&&o.gameId===gameId&&o.period===period&&o.target===target)){toast("Cet objectif existe déjà.");return}
+  const before=db.goals.slice(),record={id:id||uid(),gameId,period,target};db.goals=id?db.goals.map(o=>o.id===id?record:o):[...db.goals,record];
+  if(!save()){db.goals=before;return}goalPeriod=period;closeModal();render();toast("Objectif enregistré");
+}
+function collectionPanel(){
+  return '<section class="collection-panel"><div class="section-title"><h2>Mes collections</h2>'+extrasButton("group-new","Créer","plus")+'</div><div class="collection-cards">'+[{id:"all",name:"Tous les jeux",gameIds:db.games.map(g=>g.id)},{id:"favorites",name:"Favoris",gameIds:db.games.filter(g=>g.favorite).map(g=>g.id)},...db.collections].map(c=>{let games=c.gameIds.map(id=>db.games.find(g=>g.id===id)).filter(Boolean);return '<div class="collection-tile glass '+(filterGroup===c.id?"selected":"")+'"><button class="collection-open" data-action="group-filter" data-id="'+esc(c.id)+'"><div class="collection-art">'+(games.length?games.slice(0,3).map(g=>cover(g)).join(""):'<span class="collection-placeholder">'+ico(c.id==="favorites"?"star":"library")+'</span>')+'</div><strong class="collection-name">'+esc(c.name)+'</strong><span class="caption">'+games.length+' jeu'+(games.length===1?"":"x")+'</span></button>'+(!["all","favorites"].includes(c.id)?'<button class="iconbtn tiny collection-edit" data-action="group-edit" data-id="'+esc(c.id)+'" aria-label="Modifier '+esc(c.name)+'">'+ico("edit")+'</button>':"")+'</div>'}).join("")+'</div></section>';
+}
+function showGroup(id=""){
+  const c=db.collections.find(c=>c.id===id);modal="group";draft=null;const games=[...db.games].sort((a,b)=>a.title.localeCompare(b.title,"fr"));
+  showModal(c?"Modifier la collection":"Nouvelle collection",'<div class="field"><label for="groupName">Nom de la collection</label><input id="groupName" maxlength="70" value="'+esc(c?.name||"")+'" placeholder="Ex. Jeux coop"></div><div class="field spaced"><label for="groupSearch">Rechercher un jeu</label><input id="groupSearch" type="search" placeholder="Nom du jeu…"></div><div class="group-game-list">'+(games.length?games.map(g=>'<label class="group-game" data-search="'+esc(g.title.toLowerCase())+'"><input type="checkbox" name="groupGame" value="'+esc(g.id)+'" '+(c?.gameIds.includes(g.id)?"checked":"")+'>'+cover(g)+'<span>'+esc(g.title)+'</span></label>').join(""):'<p class="caption">Aucun jeu dans ta bibliothèque.</p>')+'</div>',(c?extrasButton("group-delete","Supprimer","trash",'data-id="'+esc(id)+'"'):"")+'<button class="btn primary" data-action="group-save" data-id="'+esc(id)+'">Enregistrer</button>');
+}
+function saveGroup(id){
+  const name=$("groupName").value.trim();if(!name){toast("Indique un nom.");return}
+  if(db.collections.some(c=>c.id!==id&&c.name.toLowerCase()===name.toLowerCase())){toast("Ce nom est déjà utilisé.");return}
+  const record={id:id||uid(),name,gameIds:[...document.querySelectorAll('input[name="groupGame"]:checked')].map(e=>e.value)},before=db.collections.slice();
+  db.collections=id?db.collections.map(c=>c.id===id?record:c):[...db.collections,record];
+  if(!save()){db.collections=before;return}filterGroup=record.id;filterGenre="Toutes";filterPlat="Tous";filterStatus="Tous";filterSaga="Toutes";query="";view="collection";closeModal();render();toast("Collection enregistrée");
+}
+function groupMatches(g){return filterGroup==="all"||(filterGroup==="favorites"?g.favorite:db.collections.find(c=>c.id===filterGroup)?.gameIds.includes(g.id))}
+function gameGroups(g){
+  return db.collections.length?'<div class="collection-assignment field full"><label>Collections personnalisées</label><div class="inline-collection-list">'+db.collections.map(c=>'<label class="group-tag"><input type="checkbox" data-game-group="'+esc(c.id)+'" '+((g.collectionDraft||db.collections.filter(c=>c.gameIds.includes(g.id)).map(c=>c.id)).includes(c.id)?"checked":"")+'><span>'+esc(c.name)+'</span></label>').join("")+'</div></div>':"";
+}
+function applyGameGroups(g){
+  if(!Array.isArray(g.collectionDraft))return;
+  for(const c of db.collections){c.gameIds=c.gameIds.filter(x=>x!==g.id);if(g.collectionDraft.includes(c.id))c.gameIds.push(g.id)}
+  delete g.collectionDraft;
+}
+function randomCandidates(){let list=db.games.filter(g=>["Pas commencé","En pause"].includes(gameStatus(g))&&(view!=="backlog"||backFilter==="Tous"||(backFilter==="Prioritaire"?g.priority==="Haute":gamePos(g,backFilter))));if(rngFilter==="owned")list=list.filter(g=>gameAccessible(g));if(rngFilter==="priority")list=list.filter(g=>g.priority==="Haute");return list}
+function randomPanel(draw=true){
+  modal="random";draft=null;const list=randomCandidates(),choices=list.filter(g=>g.id!==rngLast);if(draw)rngLast=(choices.length?choices[Math.floor(Math.random()*choices.length)]:list[0])?.id||"";const g=list.find(g=>g.id===rngLast);
+  showModal("Que jouer ?",'<div class="field"><label for="randomFilter">Parmi les jeux à faire</label><select id="randomFilter">'+[['all','Tous les jeux'],['owned','Déjà accessibles'],['priority','Prioritaires']].map(([v,t])=>'<option value="'+v+'" '+(v===rngFilter?"selected":"")+'>'+t+'</option>').join("")+'</select></div><div class="random-reveal">'+(g?cover(g)+'<h2>'+esc(g.title)+'</h2><p class="caption">'+esc(displayPlatform(g))+' · '+(num(g.estimatedStory)!==null?format(+g.estimatedStory)+' h pour l’histoire':"Durée inconnue")+'</p>':'<p class="caption">Aucun jeu ne correspond.</p>')+'</div>',extrasButton("random-draw","Relancer","dice")+(g?'<button class="btn primary" data-action="game" data-id="'+esc(g.id)+'">Voir le jeu</button>':""));
+}
+function historyEvents(){
+  const events=[];for(const g of db.games){let story=gameDate(g,"story"),full=gameDate(g,"full");if(story)events.push({g,date:story,target:"story"});if(full)events.push({g,date:full,target:"full"});}
+  return events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.target==="full")-Number(a.target==="full"));
+}
+function historyPanel(){
+  const events=historyEvents().filter(e=>historyFilter==="all"||e.target===historyFilter);
+  const groups=[...new Set(events.map(e=>e.date.slice(0,7)))];
+  return '<section class="section"><div class="section-title"><h2>Historique</h2><select id="historyFilter" aria-label="Filtrer l’historique">'+[['all','Tout'],['story','Histoire'],['full','100 %']].map(([v,t])=>'<option value="'+v+'" '+(v===historyFilter?"selected":"")+'>'+t+'</option>').join("")+'</select></div>'+(groups.length?groups.map(m=>'<div class="history-month"><h3>'+esc(periodName(m))+'</h3><div class="glass panel history-list">'+events.filter(e=>e.date.startsWith(m)).map(({g,date,target})=>'<button class="history-row" data-action="game" data-id="'+esc(g.id)+'"><span class="history-day">'+esc(date.slice(8))+'</span>'+cover(g,target==="full")+'<span class="history-copy"><strong class="history-title">'+esc(g.title)+'</strong><span class="caption">'+(target==="full"?"100 % atteint":"Histoire terminée")+'</span></span><span class="history-icon">'+ico(target==="full"?"trophy":"check")+'</span></button>').join("")+'</div></div>').join(""):'<div class="glass panel"><p class="caption">Tes jeux terminés apparaîtront ici dès que leur date sera renseignée.</p></div>')+'</section>';
+}
+function annualPanel(){
+  let year=String(annualYear),events=historyEvents().filter(e=>e.date.startsWith(year)),story=events.filter(e=>e.target==="story"),full=events.filter(e=>e.target==="full"),games=[...new Map(events.map(e=>[e.g.id,e.g])).values()],hourVals=games.map(g=>gameAmount(g,"hours")??num(g.actualFull)??num(g.actualStory)).filter(v=>v!==null),rated=games.filter(g=>rating(g)!==null).sort((a,b)=>rating(b)-rating(a)),hard=games.filter(g=>num(g.personalFull)!==null).sort((a,b)=>b.personalFull-a.personalFull),months=Array.from({length:12},(_,i)=>{let p=year+"-"+String(i+1).padStart(2,"0");return {s:story.filter(e=>e.date.startsWith(p)).length,f:full.filter(e=>e.date.startsWith(p)).length}}),max=Math.max(1,...months.map(m=>m.s+m.f));
+  let years=[...new Set([String(new Date().getFullYear()),...Array.from({length:12},(_,i)=>String(new Date().getFullYear()-i)),...historyEvents().map(x=>x.date.slice(0,4)),year])].sort((a,b)=>b.localeCompare(a));
+  return '<section class="section"><div class="section-title"><h2>Bilan annuel</h2><select id="annualYear" aria-label="Année du bilan">'+options(years,year)+'</select></div><div class="metric-grid annual-metrics">'+metric("flag",story.length,"Histoires terminées")+metric("trophy",full.length,"100 % atteints")+metric("clock",hourVals.length?format(hourVals.reduce((a,b)=>a+b,0))+" h":"—","Temps renseigné de ces jeux")+metric("star",rated.length?format(avg(rated.map(rating)))+"/20":"—","Note moyenne")+'</div><div class="glass panel annual-chart"><h3>Complétions par mois</h3><div class="chart-months">'+months.map((m,i)=>'<div class="month"><span>'+ (m.s+m.f)+'</span><div class="stack-month" style="height:'+Math.max(3,105*(m.s+m.f)/max)+'px"><div style="flex:'+m.f+'" class="full-bar"></div><div style="flex:'+m.s+'" class="story-bar"></div></div><span>'+["J","F","M","A","M","J","J","A","S","O","N","D"][i]+'</span></div>').join("")+'</div><div class="chart-legend"><span><i></i> Histoires</span><span><i></i> 100 %</span></div><p class="caption">Les heures utilisent le temps renseigné pour chaque jeu terminé, pas un relevé des heures jouées durant l’année.</p></div><div class="grid-2 annual-ranks">'+rankList("Mieux notés de l’année",rated,g=>format(rating(g))+"/20",3)+rankList("Plus difficiles de l’année",hard,g=>format(+g.personalFull)+"/10",3)+'</div></section>';
+}
+function gap(a,b,unit=""){a=num(a);b=num(b);return a===null||b===null?"—":(a-b>0?"+":"")+format(a-b)+unit}
+function updateComparisons(){if(!draft)return;for(const [id,a,b,u] of [["storyDiffGap","personalStory","communityStory",""],["diffGap","personalFull","communityFull",""],["storyTimeGap","actualStory","estimatedStory"," h"],["timeGap","actualFull","estimatedFull"," h"]])if($(id))$(id).textContent=gap(draft[a],draft[b],u)}
+function communityFields(g,withPersonal=false){
+  return field("estimatedStory","Histoire · moyenne communauté (h)",g.estimatedStory,"number",{step:.1})+
+    (withPersonal?field("actualStory","Histoire · ton temps (h)",g.actualStory,"number",{step:.1}):"")+
+    field("estimatedFull","100 % · moyenne communauté (h)",g.estimatedFull,"number",{step:.1})+
+    (withPersonal?field("actualFull","100 % · ton temps (h)",g.actualFull,"number",{step:.1}):"");
+}
+function handleExtraAction(a,id){
+  switch(a){
+  case "goal-new":showGoal();return true;case "goal-edit":showGoal(id);return true;case "goal-save":saveGoal(id);return true;
+  case "goal-delete":{let before=db.goals;db.goals=db.goals.filter(o=>o.id!==id);if(!save()){db.goals=before;return true}closeModal();render();toast("Objectif retiré");return true}
+  case "goal-period":showGoalPeriod();return true;case "goal-period-save":goalPeriod=readPeriod("period");closeModal();render();return true;
+  case "group-new":showGroup();return true;case "group-edit":showGroup(id);return true;case "group-save":saveGroup(id);return true;
+  case "group-delete":{let before=db.collections;db.collections=db.collections.filter(c=>c.id!==id);if(!save()){db.collections=before;return true}if(filterGroup===id)filterGroup="all";closeModal();render();toast("Collection retirée, jeux conservés");return true}
+  case "group-filter":filterGroup=id;filterGenre="Toutes";filterPlat="Tous";filterStatus="Tous";filterSaga="Toutes";query="";render();return true;
+  case "random":rngFilter="all";rngLast="";randomPanel();return true;case "random-draw":randomPanel();return true;
+  default:return false;
+  }
+}
+function handleExtraChange(el){
+  if(el.id==="goalPeriod"){goalPeriod=el.value;render()}
+  if(el.id==="genreFilter"){filterGenre=el.value;$("collectionResults").innerHTML=collectionResults()}
+  if(el.id==="annualYear"){annualYear=+el.value;render()}
+  if(el.id==="historyFilter"){historyFilter=el.value;render()}
+  if(el.id==="randomFilter"){rngFilter=el.value;randomPanel()}
+  if(el.dataset.gameGroup&&draft){draft.collectionDraft=[...document.querySelectorAll("input[data-game-group]:checked")].map(x=>x.dataset.gameGroup)}
+}
+function handleExtraInput(el){if(el.id==="groupSearch"){let q=el.value.trim().toLowerCase();document.querySelectorAll(".group-game").forEach(e=>e.hidden=!e.dataset.search.includes(q))}}
+
+// Keep words intact. Shrink labels to the available width instead of splitting
+// the last letters across lines; exceptionally long strings are ellipsized.
+let fitFrame=0;
+const fitSelector=".brand>span,.game-name,.game-meta span,.list-content h3,.list-content p,.rank-item button span,.detail-banner h1,.detail-banner h2,.field>label,.detail-tabs button,.chip,select,.goal-row-title,.history-title,.collection-name,.group-game span,.random-reveal h2,.metric>span:last-child";
+const fitCanvas=document.createElement("canvas");
+function fitText(){
+  fitFrame=0;
+  let ctx=fitCanvas.getContext("2d");if(!ctx)return;
+  for(const el of document.querySelectorAll(fitSelector)){
+    el.style.fontSize="";
+    let w=el.clientWidth;if(!w||!el.getClientRects().length)continue;
+    let st=getComputedStyle(el),font=parseFloat(st.fontSize);
+    if(!Number.isFinite(font))continue;
+    let isSelect=el.tagName==="SELECT",single=isSelect||el.matches(".chip,.detail-tabs button,.brand>span"),t=(isSelect?el.selectedOptions[0]?.textContent:el.textContent)?.trim()||"";
+    if(!t)continue;
+    const available=w-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0)-2;
+    if(available<=0)continue;
+    ctx.font=st.fontWeight+" "+font+"px "+st.fontFamily;
+    let parts=single?[t]:t.split(/\s+/),max=Math.max(...parts.map(x=>ctx.measureText(x).width));
+    if(max>available){let size=Math.max(Math.min(font,11),Math.floor(font*available/max*10)/10);el.style.fontSize=size+"px"}
+  }
+}
+function scheduleTextFit(){if(!fitFrame)fitFrame=requestAnimationFrame(fitText)}
+window.addEventListener("resize",scheduleTextFit);
+document.addEventListener("change",scheduleTextFit);
+new MutationObserver(scheduleTextFit).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ICONS={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',library:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',list:'<path d="M10 6h11M10 12h11M10 18h11m-18-6 2 2 4-4M3 6h3M3 18h3"/>',trophy:'<path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H3v2a4 4 0 0 0 5 4m8-6h5v2a4 4 0 0 1-5 4m-4 2v5m-4 3h8m-8 0v-3h8v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',game:'<path d="M6 7h12a4 4 0 0 1 4 4l1 5a3 3 0 0 1-5 3l-3-3H9l-3 3a3 3 0 0 1-5-3l1-5a4 4 0 0 1 4-4zM6 10v5m-2.5-2.5h5m8-1h.01m3 3h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',check:'<path d="m5 12 4 4L19 6"/>',star:'<path d="m12 3 2.8 6 6.7.8-4.9 4.5 1.3 6.5-5.9-3.3-5.9 3.3 1.3-6.5L2.5 9.8l6.7-.8z"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-17-7 2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',trash:'<path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 7h.01M17 17h.01M12 12h.01M17 7h.01M7 17h.01"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',refresh:'<path d="M20 6v5h-5M4 18v-5h5M4 9a8 8 0 0 1 13-5l3 3M4 17l3 3a8 8 0 0 0 13-5"/>',flag:'<path d="M5 22V3m0 1c5-6 9 6 15 0v11c-6 6-10-6-15 0"/>',chart:'<path d="M4 3v17h17M8 16v-4m5 4V8m5 8V5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14 7h-3a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-3m2-10v12"/>',edit:'<path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>'};
+function ico(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.game)+'</svg>'}
+const PLATFORMS=["À préciser","Xbox","PC","Steam","Epic Games","GOG","Ubisoft Connect","EA app","Battle.net","Microsoft Store","Switch","PlayStation","Mobile","Autre"];
+const STATUSES=["Pas commencé","En cours","En pause","Histoire terminée","Jeu de base à 100 %","100 % avec les DLC","Abandonné"];
+const POSSESSION=["À préciser","Possédé","À acheter","Abonnement","Emprunté","À venir"];
+const CRIT=["Histoire","Gameplay","Graphismes","Bande-son","Immersion","Contenu"];
+const TABS=[["home","Accueil","home"],["collection","Collection","library"],["backlog","À faire","list"],["exploits","Exploits","trophy"],["profile","Profil","user"]];
+const STORE="game-library:"+location.pathname.replace(/index\.html$/,"").replace(/\/$/,"")||"game-library";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isPhotoRef=s=>typeof s==="string"&&/^photo:[a-z0-9-]+$/i.test(s);
+const isImageData=s=>typeof s==="string"&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const safeUrl=s=>{if(isPhotoRef(s)||isImageData(s))return s;try{let u=new URL(String(s));return u.protocol==="https:"?u.href:""}catch{return ""}};
+const photoCache=new Map();
+let photoDbPromise;
+function openPhotoDB(){
+  if(!photoDbPromise)photoDbPromise=new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(Error("Stockage photos indisponible"));return}
+    const req=indexedDB.open(STORE+":photos",1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("covers"))req.result.createObjectStore("covers")};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||Error("Stockage photos indisponible"));
+  }).catch(e=>{photoDbPromise=null;throw e});
+  return photoDbPromise;
+}
+async function photoWrite(data){
+  const key="photo:"+uid();
+  const db=await openPhotoDB();
+  await new Promise((resolve,reject)=>{const tx=db.transaction("covers","readwrite");tx.objectStore("covers").put(data,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Écriture interrompue"))});
+  photoCache.set(key,data);return key;
+}
+async function photoRead(key){
+  if(photoCache.has(key))return photoCache.get(key);
+  const db=await openPhotoDB();
+  const data=await new Promise((resolve,reject)=>{const req=db.transaction("covers","readonly").objectStore("covers").get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+  if(!isImageData(data))throw Error("Photo introuvable");
+  photoCache.set(key,data);return data;
+}
+function hydratePhotos(){
+  document.querySelectorAll("img[data-photo]:not([data-photo-loading])").forEach(async img=>{
+    img.dataset.photoLoading="1";
+    try{const source=await photoRead(img.dataset.photo);if(img.isConnected)img.src=source}catch{if(img.isConnected)img.remove()}
+  });
+}
+async function compressPhoto(file){
+  if(!file||(!file.type.startsWith("image/")&&!/\.(heic|heif|jpg|jpeg|png|webp|gif)$/i.test(file.name)))throw Error("Choisis un fichier image.");
+  if(file.size>35*1024*1024)throw Error("Photo trop grande (35 Mo maximum).");
+  const source=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error("Format non pris en charge. Essaie une photo JPEG ou PNG."));im.src=source});
+    const iw=img.naturalWidth,ih=img.naturalHeight;if(!iw||!ih)throw Error("Photo illisible.");
+    const scale=Math.min(1,600/iw,900/ih);
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(iw*scale));canvas.height=Math.max(1,Math.round(ih*scale));
+    const ctx=canvas.getContext("2d");ctx.fillStyle="#132744";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    let quality=.84,data=canvas.toDataURL("image/jpeg",quality);
+    while(data.length>200000&&quality>.48){quality-=.12;data=canvas.toDataURL("image/jpeg",quality)}
+    if(!isImageData(data))throw Error("Impossible de convertir cette photo.");
+    return data;
+  }finally{URL.revokeObjectURL(source)}
+}
+async function persistPhoto(g){if(isImageData(g.image)){try{g.image=await photoWrite(g.image)}catch{ /* LocalStorage fallback; save() checks capacity. */ }}return g}
+
+const num=v=>v===""||v===null||v===undefined?null:Number.isFinite(+v)?+v:null;
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+const format=n=>Number.isFinite(n)?n.toLocaleString("fr-CH",{maximumFractionDigits:1}):"—";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function createGame(item={},extra={}){return {id:uid(),title:item.title||"",steam:item.steam||0,image:item.image||"",saga:item.saga||"",genre:"",platform:item.platform||"À préciser",edition:"",copies:[],possession:"À préciser",status:"Pas commencé",priority:"Normale",hours:null,price:null,estimatedStory:null,estimatedExtra:null,estimatedFull:null,actualStory:null,actualExtra:null,actualFull:null,communityStory:null,communityFull:null,personalStory:null,personalFull:null,source:"",baseDone:null,baseTotal:null,dlcDone:null,dlcTotal:null,tasks:[],ratings:{},manualRating:null,note:"",startDate:"",endDate:"",fullDate:"",lastDate:"",tier:"",favorite:false,addedAt:new Date().toISOString(),...extra}}
+function seed(){return {games:[],profile:{name:"Mon profil",goal:null},version:3}}
+let db;try{const saved=localStorage.getItem(STORE);db=saved?JSON.parse(saved):seed();if(!Array.isArray(db.games))throw Error("data");}catch{db=seed()}
+db.profile ||= {name:"Mon profil",goal:null};
+normalizeCopies(db);normalizeExtras(db);mergeExistingTitles(db);importExcelList(db);
+function save(){try{localStorage.setItem(STORE,JSON.stringify(db));return true}catch{toast("Sauvegarde impossible sur cet appareil.");return false}}
+save();
+let view="home",filterPlat="Tous",filterStatus="Tous",filterSaga="Toutes",query="",sort="récent",backFilter="Tous",profileYear=new Date().getFullYear(),calendarMonth=new Date().getMonth(),modal=null,draft=null,detailTab="overview",catalogQuery="",catalogCustom=false,taskGroup="Jeu de base",taskScope="base",importMode="backup";
+function brand(){return '<div class="brand"><div class="brandmark">'+ico("game")+'</div><span>Game Library</span></div>'}
+function nav(){const b=TABS.map(([id,label,icon])=>'<button class="navitem '+(view===id?"active":"")+'" data-action="view" data-id="'+id+'">'+ico(icon)+'<span>'+label+'</span></button>').join("");$("rail").innerHTML=brand()+'<div class="navlist">'+b+'</div><div class="rail-foot"><button class="navitem" data-action="settings">'+ico("settings")+'Paramètres</button></div>';$("bottom").innerHTML=TABS.map(([id,label,icon])=>'<button class="'+(view===id?"active":"")+'" data-action="view" data-id="'+id+'" aria-label="'+label+'">'+ico(icon)+label+'</button>').join("")}
+function cover(g,complete=false){let img=safeUrl(g.image),src=isPhotoRef(img)?'data-photo="'+esc(img)+'"':'src="'+esc(img)+'"';return '<div class="cover '+(complete?"gold":"")+'" style="background:linear-gradient(145deg,#34547c,#10223c)"><div class="cover-blank">'+ico("game")+esc(g.title)+'</div>'+(img?'<img loading="lazy" decoding="async" '+src+' alt="'+esc(g.title)+'" onerror="if(this.src.includes(&quot;library_600x900.jpg&quot;)){this.src=this.src.replace(&quot;library_600x900.jpg&quot;,&quot;header.jpg&quot;)}else{this.remove()}">':"")+(complete?'<span class="tag gold">100 %</span>':"")+'</div>'}
+function isFull(g){return allCopies(g).some(singleIsFull)}
+function isRunning(g){return ["En cours","En pause"].includes(gameStatus(g))}
+function isFinished(g){return allCopies(g).some(singleIsFinished)}
+function groupProgress(g,dlc){const tasks=(g.tasks||[]).filter(t=>dlc?(t.scope||(t.group==="Jeu de base"?"base":"dlc"))==="dlc":(t.scope||(t.group==="Jeu de base"?"base":"dlc"))==="base");const total=num(dlc?g.dlcTotal:g.baseTotal);const done=num(dlc?g.dlcDone:g.baseDone);return {total:Math.max(total||0,tasks.length),done:Math.max(done||0,tasks.filter(t=>t.done).length),known:total!==null||tasks.length>0,explicit:total!==null}}
+function singleCompletion(g){let a=groupProgress(g,false),b=groupProgress(g,true);const total=a.total+b.total,done=Math.min(a.done,a.total||a.done)+Math.min(b.done,b.total||b.done);return {total,done,known:a.explicit&&(b.explicit||b.total===0),p:total?clamp(Math.round(done/total*100),0,100):null}}
+function completion(g){return bestCompletion(g)}
+function rating(g){if(num(g.manualRating)!==null)return clamp(+g.manualRating,0,20);const vals=Object.values(g.ratings||{}).map(num).filter(v=>v!==null);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function avg(vals){vals=vals.filter(v=>v!==null&&Number.isFinite(v));return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function metric(icon,value,label){return '<div class="metric glass"><span class="icon">'+ico(icon)+'</span><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>'}
+function empty(text,desc,action="",icon="game"){return '<div class="glass empty">'+ico(icon)+'<h3>'+esc(text)+'</h3><p>'+esc(desc)+'</p>'+(action?'<button class="btn secondary" data-action="'+action+'">'+ico("plus")+' Ajouter un jeu</button>':"")+'</div>'}
+function header(title,desc,button=true){return '<div class="mobile-brand">'+brand()+'<button class="iconbtn" data-action="settings" aria-label="Paramètres">'+ico("settings")+'</button></div><div class="header"><div><h1>'+title+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':"")+'</div>'+(button?'<div class="actions"><button class="btn primary" data-action="add">'+ico("plus")+'<span>Ajouter un jeu</span></button></div>':"")+'</div>'}
+function section(title,link="",action=""){return '<div class="section-title"><h2>'+esc(title)+'</h2>'+(link?'<button class="link" data-action="view" data-id="'+action+'">'+esc(link)+'</button>':"")+'</div>'}
+function gameCard(g){let p=completion(g),r=rating(g);return '<button class="game-card" data-action="game" data-id="'+esc(g.id)+'">'+cover(g,isFull(g))+'<div class="game-name">'+esc(g.title)+'</div><div class="game-meta"><span>'+esc(displayPlatform(g)==="À préciser"?gameStatus(g):displayPlatform(g))+'</span>'+(r!==null?'<span>★ '+format(r)+'</span>':p.p!==null&&p.known?'<span>'+p.p+' %</span>':"")+'</div>'+(p.p!==null&&p.known?'<div class="progress"><div style="width:'+p.p+'%"></div></div>':"")+'</button>'}
+function grid(games,placeholder="Aucun jeu dans cette vue"){return games.length?'<div class="game-grid">'+games.map(gameCard).join("")+'</div>':empty(placeholder,"Ajoute un jeu ou modifie les filtres.","add")}
+function stats(){let games=db.games,full=games.filter(isFull),finished=games.filter(isFinished),hours=games.map(g=>gameAmount(g,"hours")).filter(v=>v!==null),ach=games.map(g=>completion(g).done).reduce((a,b)=>a+b,0),completed=games.map(completion).filter(p=>p.known&&p.total>0),p=completed.length?Math.round(completed.reduce((s,v)=>s+v.p,0)/completed.length):null;return {games,full,finished,hours:hours.length?hours.reduce((a,b)=>a+b,0):null,ach,p,back:games.filter(g=>gameStatus(g)==="Pas commencé"),rating:avg(games.map(rating)),diff:avg(games.map(g=>num(g.personalFull)))}}
+function home(){let s=stats(),active=s.games.filter(isRunning),recent=s.games.filter(g=>gameStatus(g)==="Pas commencé").slice(0,6);return header("Accueil","Ta collection, à ton rythme.")+'<div class="hero glass"><div><div class="eyebrow">Mon parcours</div><h2>'+ (active.length?active.length+" "+(active.length===1?"jeu en cours":"jeux en cours"):"Quel est ton prochain jeu ?")+'</h2><p>'+ (s.games.length?format(s.full.length)+" jeu"+(s.full.length!==1?"x":"")+" à 100 % · "+format(s.back.length)+" à faire":"Construis ta bibliothèque personnelle.")+'</p><button class="btn secondary" data-action="view" data-id="backlog">'+ico("list")+' Voir ma liste</button> <button class="btn secondary" data-action="random">'+ico("dice")+' Que jouer ?</button></div><div class="hero-visual"><div class="ring" style="--progress:'+Math.round(s.games.length?s.full.length/s.games.length*100:0)+'%"><div class="ring-inner"><strong>'+Math.round(s.games.length?s.full.length/s.games.length*100:0)+'%</strong><span>Jeux à 100 %</span></div></div></div></div><div class="metric-grid">'+metric("library",s.games.length,"Jeux dans la liste")+metric("trophy",s.full.length,"Jeux à 100 %")+metric("clock",s.hours===null?"—":format(s.hours)+" h","Temps de jeu")+metric("target",s.p===null?"—":s.p+" %","Succès connus")+'</div><section class="section">'+section("En ce moment","Tout voir","collection")+grid(active,"Aucun jeu en cours")+'</section>'+goalPanel()+'<section class="section">'+section("À faire","Voir la liste","backlog")+grid(recent)+'</section>'}
+function collection(){return header("Collection",db.games.length+" jeux")+collectionPanel()+'<div class="toolbar"><div class="search-wrap">'+ico("search")+'<input id="collectionSearch" placeholder="Rechercher un jeu…" value="'+esc(query)+'" autocomplete="off"></div><div class="filters">'+["Tous","Xbox","PC","Steam","Epic Games","Switch","PlayStation",...PLATFORMS.filter(p=>!["Xbox","PC","Steam","Epic Games","Switch","PlayStation","À préciser"].includes(p)&&db.games.some(g=>allCopies(g).some(c=>c.platform===p))),"À préciser"].map(p=>'<button class="chip '+(p===filterPlat?"active":"")+'" data-action="filter-platform" data-id="'+p+'">'+p+'</button>').join("")+'</div><div class="toolbar-row"><select id="statusFilter" aria-label="Statut">'+options(["Tous",...STATUSES],filterStatus)+'</select><select id="sagaFilter" aria-label="Saga">'+options(["Toutes",...uniqueValues("saga")],filterSaga)+'</select><select id="genreFilter" aria-label="Genre">'+options(["Toutes",...uniqueValues("genre")],filterGenre)+'</select><select id="sortFilter" aria-label="Trier">'+options(["récent","A–Z","Note","Difficulté","Temps de jeu","Progression"],sort)+'</select></div></div><div id="collectionResults">'+collectionResults()+'</div>'}
+function collectionResults(){let games=db.games.filter(g=>groupMatches(g)&&(filterGenre==="Toutes"||String(g.genre||"").trim()===filterGenre)&&gamePlatform(g,filterPlat)&&(filterStatus==="Tous"||gameStatus(g)===filterStatus)&&(filterSaga==="Toutes"||String(g.saga||"").trim()===filterSaga)&&(!query||[g.title,g.saga,g.genre].join(" ").toLowerCase().includes(query.toLowerCase())));games=[...games];const sorts={"A–Z":(a,b)=>a.title.localeCompare(b.title,"fr"),"Note":(a,b)=>(rating(b)??-1)-(rating(a)??-1),"Difficulté":(a,b)=>(num(b.personalFull)??num(b.communityFull)??-1)-(num(a.personalFull)??num(a.communityFull)??-1),"Temps de jeu":(a,b)=>(gameAmount(b,"hours")??-1)-(gameAmount(a,"hours")??-1),"Progression":(a,b)=>(completion(b).p??-1)-(completion(a).p??-1),"récent":(a,b)=>mostRecent(b).localeCompare(mostRecent(a))};games.sort(sorts[sort]||sorts["récent"]);return '<div class="caption" style="margin-bottom:13px">'+games.length+' résultat'+(games.length===1?"":"s")+'</div>'+grid(games,"Aucun résultat")}
+function backlog(){let list=db.games.filter(g=>gameStatus(g)==="Pas commencé"||gameStatus(g)==="En pause");if(backFilter!=="Tous")list=list.filter(g=>backFilter==="Prioritaire"?g.priority==="Haute":gamePos(g,backFilter));let vals=list.map(g=>num(g.estimatedFull)).filter(v=>v!==null);return header("À faire",list.length+" jeux dans cette vue")+'<div class="glass panel"><div class="row-flex"><div class="flex"><h2 style="margin:0">'+(vals.length?format(vals.reduce((a,b)=>a+b,0))+" h estimées":"Durée inconnue")+'</h2><p class="caption">'+vals.length+' jeux avec estimation</p></div><button class="btn secondary small" data-action="random">'+ico("dice")+' Au hasard</button></div></div><div class="filters" style="margin:18px 0">'+["Tous","Prioritaire","Possédé","À acheter","À venir","Abonnement"].map(x=>'<button class="chip '+(x===backFilter?"active":"")+'" data-action="backfilter" data-id="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="list">'+(list.length?list.map((g,i)=>'<div class="glass list-item"><button data-action="game" data-id="'+g.id+'">'+cover(g)+'<div class="list-content"><h3>'+esc(g.title)+'</h3><p>'+esc(displayPlatform(g)==="À préciser"?g.possession:displayPlatform(g))+' · '+(num(g.estimatedFull)!==null?format(+g.estimatedFull)+" h":"Durée inconnue")+'</p>'+(g.priority==="Haute"?'<span class="tag gold">Prioritaire</span>':"")+'</div></button><div class="sortmoves"><button data-action="move" data-id="'+g.id+'" data-dir="-1" aria-label="Monter" '+(i===0?"disabled":"")+'>'+ico("up")+'</button><button data-action="move" data-id="'+g.id+'" data-dir="1" aria-label="Descendre" '+(i===list.length-1?"disabled":"")+'>'+ico("down")+'</button></div></div>').join(""):empty("Liste vide","Ajoute tes prochains jeux.","add"))+'</div>'}
+function rankList(title,arr,score,limit=5){return '<div class="panel glass"><h3>'+esc(title)+'</h3>'+(arr.length?arr.slice(0,limit).map((g,i)=>'<div class="rank-item"><span class="rank">'+(i+1)+'</span><button data-action="game" data-id="'+g.id+'">'+cover(g)+'<span>'+esc(g.title)+'</span></button><span class="score">'+esc(score(g))+'</span></div>').join(""):'<p class="caption">Aucune donnée pour le moment.</p>')+'</div>'}
+function calendar(){let first=new Date(profileYear,calendarMonth,1),offset=(first.getDay()+6)%7,days=new Date(profileYear,calendarMonth+1,0).getDate(),end=db.games.filter(g=>isFinished(g)&&gameDate(g,"story").slice(0,7)===profileYear+"-"+String(calendarMonth+1).padStart(2,"0"));let matches={};end.forEach(g=>{const d=+gameDate(g,"story").slice(8,10);(matches[d]||=[]).push(g.title)});return '<div class="glass panel"><div class="section-title"><h3 style="margin:0">Calendrier</h3><div class="row-flex"><button class="btn small secondary" data-action="month" data-dir="-1" aria-label="Mois précédent">‹</button><span class="caption">'+first.toLocaleDateString("fr-CH",{month:"short",year:"numeric"})+'</span><button class="btn small secondary" data-action="month" data-dir="1" aria-label="Mois suivant">›</button></div></div><div class="calendar">'+["L","M","M","J","V","S","D"].map(x=>'<div class="caption" style="text-align:center">'+x+'</div>').join("")+Array.from({length:offset},()=>'<div class="day blank"></div>').join("")+Array.from({length:days},(_,i)=>'<div class="day '+(matches[i+1]?"filled":"")+'" title="'+esc(matches[i+1]?.join(", ")||"")+'">'+(i+1)+'</div>').join("")+'</div><p class="caption" style="margin-top:12px">'+end.length+' jeu'+(end.length===1?"":"x")+' terminé'+(end.length===1?"":"s")+' ce mois</p></div>'}
+function exploits(){let s=stats(),full=s.full,byDate=[...full].sort((a,b)=>gameDate(b,"full").localeCompare(gameDate(a,"full"))),sagas=[...new Set(db.games.map(g=>g.saga).filter(Boolean))];return header("Exploits","Tes complétions et records",false)+'<div class="metric-grid">'+metric("trophy",full.length,"Jeux à 100 %")+metric("flag",s.finished.length,"Jeux terminés")+metric("check",s.ach,"Succès enregistrés")+metric("target",s.p===null?"—":s.p+" %","Complétion connue")+'</div><section class="section">'+section("Vitrine à 100 %")+grid(byDate,"Aucun 100 % enregistré")+'</section><section class="section">'+section("Progression par saga")+'<div class="list">'+(sagas.length?sagas.map(saga=>{let gs=db.games.filter(g=>g.saga===saga),n=gs.filter(isFull).length;return '<div class="glass list-item">'+cover(gs[0])+'<div class="list-content"><h3>'+esc(saga)+'</h3><p>'+n+'/'+gs.length+' dans ta collection à 100 %</p><div class="progress"><div style="width:'+Math.round(n/gs.length*100)+'%"></div></div></div><button class="btn small secondary" style="flex:none" data-action="saga" data-id="'+esc(saga)+'">Voir</button></div>'}).join(""):empty("Aucune saga","Associe une saga à tes jeux."))+'</div></section><section class="section">'+calendar()+'</section>'+historyPanel()}
+function profile(){let s=stats(),gs=s.games,rated=gs.filter(g=>rating(g)!==null).sort((a,b)=>rating(b)-rating(a)),hard=gs.filter(g=>num(g.personalFull)!==null).sort((a,b)=>+b.personalFull-+a.personalFull),played=gs.filter(g=>gameAmount(g,"hours")!==null).sort((a,b)=>gameAmount(b,"hours")-gameAmount(a,"hours")),cost=gs.map(g=>gameAmount(g,"price")).filter(v=>v!==null),diff=avg(gs.filter(g=>num(g.personalFull)!==null&&num(g.communityFull)!==null).map(g=>g.personalFull-g.communityFull)),time=avg(gs.filter(g=>num(g.actualFull)!==null&&num(g.estimatedFull)!==null).map(g=>g.actualFull-g.estimatedFull));let platformCounts=PLATFORMS.map(p=>({p,n:gs.filter(g=>allCopies(g).some(c=>c.platform===p)).length})).filter(x=>x.n>0);let months=Array.from({length:12},(_,m)=>gs.filter(g=>isFinished(g)&&g.endDate?.startsWith(profileYear+"-"+String(m+1).padStart(2,"0"))).length);let max=Math.max(1,...months);let annual=months.reduce((a,b)=>a+b,0);let tiergs=gs.filter(g=>g.tier);return header("Profil",db.profile.name||"Mon profil",false)+'<div class="metric-grid">'+metric("library",gs.filter(g=>gamePos(g,"Possédé")).length,"Jeux possédés")+metric("flag",s.finished.length,"Terminés")+metric("trophy",s.full.length,"100 %")+metric("clock",s.hours===null?"—":format(s.hours)+" h","Heures de jeu")+metric("star",s.rating===null?"—":format(s.rating)+"/20","Note moyenne")+metric("target",s.diff===null?"—":format(s.diff)+"/10","Difficulté moyenne")+metric("chart",diff===null?"—":(diff>=0?"+":"")+format(diff),"Écart difficulté 100 %")+metric("clock",time===null?"—":(time>=0?"+":"")+format(time)+" h","Écart temps 100 %")+'</div><section class="section">'+section("Statistiques")+'<div class="stats-platform"><div class="glass panel"><h3>Jeux par plateforme</h3><p class="caption">Un même jeu peut figurer sur plusieurs plateformes.</p>'+ (platformCounts.length?platformCounts.map(({p,n})=>'<div class="bar-row"><span>'+esc(p)+'</span><div class="progress"><div style="width:'+n/gs.length*100+'%"></div></div><strong>'+n+'</strong></div>').join(""):'<p class="caption">Aucun jeu.</p>')+'</div></div></section>'+annualPanel()+'<section class="section">'+section("Mes classements")+'<div class="grid-2">'+rankList("Les mieux notés",rated,g=>format(rating(g))+"/20")+rankList("Les plus difficiles",hard,g=>format(+g.personalFull)+"/10")+rankList("Les plus joués",played,g=>format(gameAmount(g,"hours"))+" h")+rankList("Les moins bien notés",[...rated].reverse(),g=>format(rating(g))+"/20")+rankList("Meilleure histoire",gs.filter(g=>num(g.ratings?.[0])!==null).sort((a,b)=>b.ratings[0]-a.ratings[0]),g=>format(+g.ratings[0])+"/20")+rankList("Meilleure bande-son",gs.filter(g=>num(g.ratings?.[3])!==null).sort((a,b)=>b.ratings[3]-a.ratings[3]),g=>format(+g.ratings[3])+"/20")+'</div></section><section class="section">'+section("Tier list")+'<div class="glass panel">'+["S","A","B","C","D","E","F"].map(t=>'<div class="tier-row"><span class="tier-letter">'+t+'</span><div class="tier-covers">'+(tiergs.filter(g=>g.tier===t).map(g=>'<button data-action="game" data-id="'+g.id+'" title="'+esc(g.title)+'">'+cover(g)+'</button>').join("")||'<span class="caption">—</span>')+'</div></div>').join("")+'</div></section><section class="section">'+section("Budget")+'<div class="metric-grid">'+metric("coin",cost.length?format(cost.reduce((a,b)=>a+b,0))+" CHF":"—","Dépenses renseignées")+metric("coin",cost.length?format(avg(cost))+" CHF":"—","Prix moyen")+'</div></section><section class="section"><button class="btn secondary" data-action="settings">'+ico("settings")+' Paramètres et sauvegarde</button></section>'}
+function render(){nav();$("main").innerHTML=({home,collection,backlog,exploits,profile}[view]||home)()}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+function options(arr,selected){return arr.map(v=>'<option value="'+esc(v)+'" '+(String(v)===String(selected)?"selected":"")+'>'+esc(v)+'</option>').join("")}
+function field(name,label,value,type="text",opts={}){return '<div class="field '+(opts.full?"full":"")+'"><label for="f_'+name+'">'+esc(label)+'</label>'+(opts.options?'<select id="f_'+name+'" data-field="'+name+'">'+options(opts.options,value)+'</select>':type==="textarea"?'<textarea id="f_'+name+'" data-field="'+name+'" placeholder="'+esc(opts.placeholder||"")+'">'+esc(value)+'</textarea>':'<input id="f_'+name+'" data-field="'+name+'" type="'+type+'" value="'+esc(value??"")+'" '+(type==="number"?'min="'+(opts.min??0)+'" step="'+(opts.step??"any")+'" '+(opts.max!==undefined?'max="'+opts.max+'"':""):"")+' placeholder="'+esc(opts.placeholder||"")+'">')+'</div>'}
+function showModal(title,body,foot=""){ $("overlay").classList.remove("hidden");$("overlay").innerHTML='<div class="dialog" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="dialog-head"><h2>'+esc(title)+'</h2><button class="iconbtn" data-action="close" aria-label="Fermer">'+ico("x")+'</button></div><div class="dialog-body">'+body+'</div>'+(foot?'<div class="dialog-foot">'+foot+'</div>':"")+'</div>';document.body.style.overflow="hidden"}
+function closeModal(){modal=null;draft=null;$("overlay").classList.add("hidden");$("overlay").innerHTML="";document.body.style.overflow=""}
+function openGame(id){const g=db.games.find(x=>x.id===id);if(!g)return;modal="game";draft=structuredClone(g);activeCopy=0;detailTab="overview";showDetail()}
+function showDetail(){if(!draft)return;let g=draft,p=completion(g);const tabs=[["overview","Fiche"],["success","Succès"],["rating","Notes"],["comparison","Comparaison"]];let content={overview:detailOverview,success:detailSuccess,rating:detailRating,comparison:detailComparison}[detailTab]();let scroll=$("overlay").querySelector(".dialog")?.scrollTop||0;showModal("Fiche de jeu",'<div class="detail-banner">'+cover(g,isFull(g))+'<div><h1>'+esc(g.title)+'</h1><p>'+esc(displayPlatform(g))+' · '+esc(gameStatus(g))+'</p><div class="row-flex" style="margin-top:9px"><span class="tag">'+(p.known&&p.p!==null?p.p+" %":p.done?p.done+" succès":"Progression inconnue")+'</span>'+(rating(g)!==null?'<span class="tag gold">★ '+format(rating(g))+'/20</span>':"")+'</div></div></div><div class="detail-tabs">'+tabs.map(([id,label])=>'<button class="'+(id===detailTab?"active":"")+'" data-action="detailtab" data-id="'+id+'">'+label+'</button>').join("")+'</div>'+content,'<button class="btn secondary" data-action="close">Annuler</button><button class="btn primary" data-action="save-game">'+ico("check")+' Enregistrer</button>');if(detailTab==="success"&&scroll>0)$("overlay").querySelector(".dialog").scrollTop=scroll}
+function photoField(g){
+  let hasPhoto=isPhotoRef(g.image)||isImageData(g.image),status=hasPhoto?"Photo personnelle sélectionnée":g.image?"Jaquette du catalogue":"Aucune image";
+  return '<div class="field full photo-field"><label>Jaquette du jeu</label><p class="photo-status" id="photo-status">'+esc(status)+'</p><div class="photo-actions"><button type="button" class="btn secondary" data-action="pick-photo">'+ico("upload")+' Choisir une photo</button>'+(g.image?'<button type="button" class="btn small secondary" data-action="remove-photo">'+ico("trash")+' Retirer</button>':"")+'</div></div>';
+}
+function refreshPhotoPreview(){
+  if(!draft)return;
+  const banner=$("overlay").querySelector(".detail-banner .cover");
+  if(banner)banner.outerHTML=cover(draft,isFull(draft));
+  const field=$("overlay").querySelector(".photo-field");
+  if(field)field.outerHTML=photoField(draft);
+  hydratePhotos();
+}
+function detailOverview(){let g=draft;return '<div class="formgrid">'+field("title","Nom",g.title,"text",{full:true})+field("priority","Priorité",g.priority,"text",{options:["Haute","Normale","Basse"]})+field("tier","Tier list",g.tier,"text",{options:["","S","A","B","C","D","E","F"]})+field("saga","Saga",g.saga)+field("genre","Genre",g.genre)+'</div>'+copyEditor(g)+'<div class="formgrid version-shared">'+gameGroups(g)+photoField(g)+field("note","Petit avis (facultatif)",g.note,"textarea",{full:true,placeholder:"Ton ressenti en quelques mots…"})+'</div><div class="row-flex" style="margin-top:19px"><button class="btn danger small" data-action="delete-game">'+ico("trash")+' Supprimer ce jeu</button><button class="btn secondary small" data-action="favorite">'+ico("star")+' '+(g.favorite?"Retirer des favoris":"Ajouter aux favoris")+'</button></div>'}
+function detailSuccess(){let g=selectedCopy(),a=groupProgress(g,false),b=groupProgress(g,true);return '<div class="detail-section" style="margin-top:0"><h3>Succès par exemplaire</h3>'+copySelector(draft)+'</div><div class="formgrid">'+field("baseDone","Succès de base obtenus",g.baseDone,"number",{step:1})+field("baseTotal","Succès de base au total",g.baseTotal,"number",{step:1})+field("dlcDone","Succès DLC obtenus",g.dlcDone,"number",{step:1})+field("dlcTotal","Succès DLC au total",g.dlcTotal,"number",{step:1})+'</div><div class="detail-section"><h3>Checklist personnelle</h3><p class="caption">Ajoute des succès, chapitres, collectibles ou objectifs. Les cases cochées contribuent au compteur sans s’ajouter deux fois aux valeurs saisies.</p><div class="formgrid" style="margin-top:12px"><div class="field full"><label for="taskName">Objectif</label><input id="taskName" placeholder="Nom du succès ou de l’objectif"></div><div class="field"><label for="taskGroup">Chapitre, niveau ou groupe</label><input id="taskGroup" value="'+esc(taskGroup)+'" placeholder="Ex. Niveau 1"></div><div class="field"><label for="taskScope">Type</label><select id="taskScope"><option value="base" '+(taskScope==="base"?"selected":"")+'>Jeu principal</option><option value="dlc" '+(taskScope==="dlc"?"selected":"")+'>DLC</option></select></div><div class="field full" style="justify-content:end"><button class="btn primary" data-action="task-add">'+ico("plus")+' Ajouter</button></div></div></div><div class="row-flex"><span class="tag">'+a.done+' / '+(a.total||"—")+' base</span><span class="tag">'+b.done+' / '+(b.total||"—")+' DLC</span></div><div class="checklist">'+((g.tasks||[]).length?Object.entries((g.tasks||[]).reduce((acc,t)=>{(acc[t.group]||=[]).push(t);return acc},{})).map(([group,tasks])=>'<h3 style="margin:8px 0 1px">'+esc(group)+'</h3>'+tasks.map(t=>'<label class="task-row '+(t.done?"done":"")+'"><input type="checkbox" data-task="'+esc(t.id)+'" '+(t.done?"checked":"")+'><span>'+esc(t.title)+'</span><button type="button" data-action="task-remove" data-id="'+esc(t.id)+'" aria-label="Supprimer">'+ico("trash")+'</button></label>').join("")).join(""):'<p class="caption">Aucun objectif ajouté.</p>')+'</div>'}
+function detailRating(){let g=draft;return '<div class="rating-total"><span class="caption">Note globale</span><strong id="ratingGlobal">'+(rating(g)===null?"—":format(rating(g))+'/20')+'</strong></div>'+CRIT.map((c,i)=>{let v=num(g.ratings?.[i]);return '<div class="rating-row"><label><input type="checkbox" data-rating-enabled="'+i+'" '+(v!==null?"checked":"")+'>'+c+'</label><input type="range" min="0" max="20" step=".5" value="'+(v??10)+'" '+(v===null?"disabled":"")+' data-rating="'+i+'"><span id="rating_'+i+'">'+(v===null?"N/A":format(v)+"/20")+'</span></div>'}).join("")+'<div class="formgrid" style="margin-top:20px">'+field("manualRating","Note globale manuelle /20",g.manualRating,"number",{step:.5,max:20,full:true,placeholder:"Laisser vide pour la moyenne"})+field("note","Petit avis",g.note,"textarea",{full:true,placeholder:"Facultatif"})+'</div>'}
+function detailComparison(){let g=draft;return '<div class="detail-section" style="margin-top:0"><h3>Difficulté /10</h3><div class="formgrid">'+field("communityStory","Histoire · communauté",g.communityStory,"number",{min:0,max:10,step:.5})+field("personalStory","Histoire · personnelle",g.personalStory,"number",{min:0,max:10,step:.5})+field("communityFull","100 % · communauté",g.communityFull,"number",{min:0,max:10,step:.5})+field("personalFull","100 % · personnelle",g.personalFull,"number",{min:0,max:10,step:.5})+'</div><div class="comparison-gaps"><div><span>Écart histoire</span><strong id="storyDiffGap">'+gap(g.personalStory,g.communityStory)+'</strong></div><div><span>Écart 100 %</span><strong id="diffGap">'+gap(g.personalFull,g.communityFull)+'</strong></div></div></div><div class="detail-section"><h3>Durée (en heures)</h3><div class="formgrid">'+communityFields(g,true)+field("estimatedExtra","Annexes · moyenne communauté (h)",g.estimatedExtra,"number",{step:.1})+field("actualExtra","Annexes · ton temps (h)",g.actualExtra,"number",{step:.1})+field("source","Source des moyennes",g.source,"text",{full:true,placeholder:"PSTHC, TrueAchievements, HowLongToBeat…"})+'</div><div class="comparison-gaps"><div><span>Écart histoire</span><strong id="storyTimeGap">'+gap(g.actualStory,g.estimatedStory," h")+'</strong></div><div><span>Écart 100 %</span><strong id="timeGap">'+gap(g.actualFull,g.estimatedFull," h")+'</strong></div></div><div class="row-flex"><a href="https://www.psthc.fr/" target="_blank" rel="noopener noreferrer">PSTHC</a><a href="https://www.trueachievements.com/" target="_blank" rel="noopener noreferrer">TrueAchievements</a><a href="https://howlongtobeat.com/" target="_blank" rel="noopener noreferrer">HowLongToBeat</a></div></div>'}
+function openCatalog(){modal="catalog";draft=null;catalogQuery="";catalogCustom=false;showCatalog()}
+function catalogResults(){let q=catalogQuery.toLowerCase().trim();let items=CATALOG.filter(g=>!q||(g.title+" "+g.saga).toLowerCase().includes(q)).slice(0,55);return items.length?items.map(g=>'<button class="catalog-row" data-action="choose" data-id="'+CATALOG.indexOf(g)+'">'+cover(g)+'<div class="list-content"><h3>'+esc(g.title)+'</h3><p>'+esc(g.platforms.join(" · "))+'</p></div><span class="plus">'+ico("plus")+'</span></button>').join(""):'<p class="caption" style="padding:8px">Aucun résultat dans le catalogue local. Ajoute le jeu manuellement.</p>'}
+function showCatalog(){showModal("Ajouter un jeu",'<div class="search-wrap">'+ico("search")+'<input id="catalogSearch" placeholder="Nom du jeu…" value="'+esc(catalogQuery)+'" autocomplete="off"></div><div class="catalog-list" id="catalogResults">'+catalogResults()+'</div><div class="notice">Catalogue initial local · '+CATALOG.length+' jeux. Pour une autre édition ou un titre absent, ajoute-le manuellement.</div><button class="btn secondary" data-action="custom">'+ico("edit")+' Ajouter manuellement</button>')}
+function newGame(item){activeCopy=0;modal="new";draft=createGame(item||{title:catalogQuery});showModal("Ajouter à ma collection",'<div class="detail-banner">'+cover(draft)+'<div><h2>'+esc(draft.title||"Nouveau jeu")+'</h2><p>'+esc(item?.platforms?.join(" · ")||"Informations personnalisées")+'</p></div></div><div class="formgrid">'+field("title","Nom du jeu",draft.title,"text",{full:true})+field("platform","Plateforme",draft.platform,"text",{options:PLATFORMS})+field("possession","Possession",draft.possession,"text",{options:POSSESSION})+field("status","Progression",draft.status,"text",{options:STATUSES})+field("priority","Priorité",draft.priority,"text",{options:["Haute","Normale","Basse"]})+field("saga","Saga",draft.saga)+field("genre","Genre",draft.genre)+gameGroups(draft)+photoField(draft)+'</div><div class="detail-section"><h3>Références de la communauté (facultatif)</h3><div class="formgrid">'+communityFields(draft)+field("communityStory","Difficulté histoire /10",draft.communityStory,"number",{max:10,step:.5})+field("communityFull","Difficulté 100 % /10",draft.communityFull,"number",{max:10,step:.5})+field("source","Source",draft.source,"text",{full:true})+'</div></div>','<button class="btn secondary" data-action="add">Retour</button><button class="btn primary" data-action="save-game">'+ico("plus")+' Ajouter</button>')}
+function settings(){modal="settings";draft=null;showModal("Paramètres",'<div class="detail-section" style="margin-top:0"><h3>Mon profil</h3><div class="formgrid"><div class="field full"><label>Nom du profil</label><input id="profileName" value="'+esc(db.profile.name||"Mon profil")+'"></div></div><button class="btn secondary small" data-action="profile-save" style="margin-top:10px">Enregistrer</button></div><div class="detail-section"><h3>Comptes et import</h3><div class="settings-line"><div><strong>Steam</strong><p>Importer une bibliothèque JSON Steam existante. Synchronisation directe non configurée.</p></div><button data-action="steam-import" class="btn small secondary">Importer</button></div><div class="settings-line"><div><strong>Xbox</strong><p>Connexion directe à tester ultérieurement.</p></div><span class="tag">Manuel</span></div><div class="settings-line"><div><strong>Nintendo Switch</strong><p>Suivi manuel des heures et objectifs.</p></div><span class="tag">Manuel</span></div></div><div class="detail-section"><h3>Sauvegarde</h3><div class="notice">Tes modifications et tes photos sont conservées sur cet appareil. La sauvegarde JSON permet de les transférer vers un autre appareil. Pour ton ancien Excel, exporte le tableau au format CSV puis importe-le ici.</div><div class="row-flex"><button class="btn secondary" data-action="export">'+ico("download")+' Exporter</button><button class="btn secondary" data-action="import">'+ico("upload")+' Importer</button></div></div><div class="detail-section"><h3>Données initiales</h3><p class="caption">Importe ta sauvegarde JSON pour retrouver tes jeux et tes progrès. Les compteurs non renseignés restent inconnus.</p><button class="btn danger small" data-action="clear-data" style="margin-top:10px">Vider la collection</button></div><div class="detail-section"><h3>Installation sur iPhone</h3><p class="caption">Ouvre le site dans Safari, touche Partager puis « Sur l’écran d’accueil », si l’option est disponible.</p></div>')}
+function syncField(el){if(!draft)return;const k=el.dataset.field;if(!k)return;let v=el.type==="number"?num(el.value):el.value;if(el.type==="number"&&v!==null){if(el.min!=="")v=Math.max(+el.min,v);if(el.max!=="")v=Math.min(+el.max,v)}const target=modal==="game"&&COPY_PROGRESS_FIELDS.has(k)?selectedCopy():draft;target[k]=v;if(modal==="game"&&COPY_PROGRESS_FIELDS.has(k)){const tab=document.querySelector(".copy-tab.active");if(tab&&tab.querySelector("strong")){tab.querySelector("strong").textContent=target.platform==="À préciser"?"Exemplaire "+(activeCopy+1):target.platform;tab.querySelector("span").textContent=target.edition||target.status}}if(k==="manualRating"&&$("ratingGlobal"))$("ratingGlobal").textContent=rating(draft)===null?"—":format(rating(draft))+"/20";updateComparisons()}
+async function exportData(){
+  try{
+    const copy=structuredClone(db);
+    for(const g of copy.games){if(isPhotoRef(g.image))g.image=await photoRead(g.image)}
+    const a=document.createElement("a"),blob=new Blob([JSON.stringify(copy,null,2)],{type:"application/json"});
+    a.href=URL.createObjectURL(blob);a.download="game-library-sauvegarde.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Sauvegarde exportée avec les photos")
+  }catch{toast("Sauvegarde impossible : une photo est inaccessible.")}
+}
+function normalizeImported(g){return createGame({}, {...g,id:typeof g.id==="string"&&g.id?g.id:uid(),title:String(g.title||g.name||"").trim(),image:safeUrl(g.image),tasks:Array.isArray(g.tasks)?g.tasks.filter(t=>t&&t.title).map(t=>({id:String(t.id||uid()),title:String(t.title),group:String(t.group||"Jeu de base"),scope:t.scope==="dlc"?"dlc":t.scope==="base"?"base":(t.group==="Jeu de base"?"base":"dlc"),done:!!t.done})):[],ratings:g.ratings&&typeof g.ratings==="object"?g.ratings:{},platform:PLATFORMS.includes(g.platform)?g.platform:"À préciser",status:STATUSES.includes(g.status)?g.status:"Pas commencé",possession:POSSESSION.includes(g.possession)?g.possession:"À préciser"})}
+function parseCSV(txt){let first=txt.split(/\r?\n/)[0],sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",",rows=[],row=[],cell="",quoted=false;txt=txt.replace(/^\uFEFF/,"");for(let i=0;i<txt.length;i++){let c=txt[i];if(c==='"'){if(quoted&&txt[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&c===sep){row.push(cell);cell=""}else if(!quoted&&(c==="\n"||c==="\r")){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);if(rows.length<2)throw Error("CSV vide");
+let h=rows.shift().map(x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim());let find=(...names)=>h.findIndex(x=>names.includes(x)),title=find("jeu","jeux","nom","titre","game","title","name");if(title<0)throw Error("Colonne Jeu, Titre ou Nom introuvable");let get=(r,...names)=>r[find(...names)]||"";return rows.filter(r=>r[title]?.trim()).map(r=>{let t=r[title].trim(),base=CATALOG.find(g=>g.title.toLowerCase()===t.toLowerCase())||{title:t};return normalizeImported({...createGame(base),title:t,platform:get(r,"plateforme","platform")||"À préciser",saga:get(r,"saga","serie")||base.saga||"",status:get(r,"statut","status")||"Pas commencé",possession:get(r,"possession")||"À préciser",hours:num(get(r,"heures","temps de jeu","hours").replace(",",".")),note:get(r,"notes","avis","note personnelle")})})}
+async function importFile(file){try{let txt=await file.text();if(file.name.toLowerCase().endsWith(".csv")){let games=parseCSV(txt);let n=0;for(let g of games){let x=db.games.find(x=>titleKey(x.title)===titleKey(g.title));if(!x){db.games.push(g);n++}else if(!allCopies(x).some(c=>c.platform===g.platform)){mergeNewEntry(x,g);n++}}save();render();closeModal();toast(n+" jeux importés");return}let parsed=JSON.parse(txt);let steamGames=parsed.response?.games;if(importMode==="steam"||Array.isArray(steamGames)){if(!Array.isArray(steamGames))throw Error("Format Steam attendu : response.games");let n=0;for(let item of steamGames){if(!item.name||!item.appid)continue;let existing=db.games.find(g=>g.steam===+item.appid||titleKey(g.title)===titleKey(item.name)),steamCopy=existing&&allCopies(existing).find(c=>c.platform==="Steam");if(steamCopy){steamCopy.hours=typeof item.playtime_forever==="number"?item.playtime_forever/60:steamCopy.hours;continue}let entry=createGame({title:item.name,steam:+item.appid,image:"https://cdn.cloudflare.steamstatic.com/steam/apps/"+(+item.appid)+"/library_600x900.jpg"},{platform:"Steam",possession:"Possédé",hours:typeof item.playtime_forever==="number"?item.playtime_forever/60:null});if(existing)mergeNewEntry(existing,entry);else db.games.push(entry);n++}save();render();closeModal();toast(n+" jeux Steam ajoutés");return}let raw=Array.isArray(parsed)?parsed:parsed.games;if(!Array.isArray(raw))throw Error("Fichier Game Library invalide");let games=raw.map(normalizeImported).filter(g=>g.title);if(!confirm("Remplacer la collection actuelle par "+games.length+" jeux ? Exporte d’abord ta sauvegarde si nécessaire."))return;for(const g of games)await persistPhoto(g);const previous=db;db=normalizeExtras({games,profile:parsed.profile&&typeof parsed.profile==="object"?{name:String(parsed.profile.name||"Mon profil"),goal:num(parsed.profile.goal)}:db.profile,collections:parsed.collections,goals:parsed.goals,importedExcel20261228:!!parsed.importedExcel20261228,version:3});normalizeCopies(db);mergeExistingTitles(db);importExcelList(db);filterGroup="all";filterGenre="Toutes";if(!save()){db=previous;return}closeModal();render();toast("Sauvegarde restaurée")}catch(e){toast("Import impossible : "+e.message)}}
+let savingGame=false;
+async function saveGame(){if(savingGame)return;savingGame=true;try{
+  if(!draft?.title?.trim()){toast("Indique un nom de jeu.");return}draft.title=draft.title.trim();
+  if(invalidCopy(draft)){toast("Le nombre de succès obtenus dépasse le total sur un exemplaire.");return}
+  const editing=draft;editing.image=safeUrl(editing.image);await persistPhoto(editing);if(draft!==editing)return;
+  let ix=db.games.findIndex(x=>x.id===draft.id),prior=ix>=0?db.games[ix]:null,previous=structuredClone(db.games),previousCollections=structuredClone(db.collections),merged=false;
+  syncCopyDates(draft,prior);let duplicate=db.games.find(x=>x.id!==draft.id&&titleKey(x.title)===titleKey(draft.title));
+  if(duplicate&&ix>=0){toast("Ce titre existe déjà. Utilise ses exemplaires pour les différentes plateformes.");return}
+  if(duplicate){let groups=draft.collectionDraft;mergeNewEntry(duplicate,draft);if(Array.isArray(groups))for(const c of db.collections)if(groups.includes(c.id)&&!c.gameIds.includes(duplicate.id))c.gameIds.push(duplicate.id);merged=true}
+  else {applyGameGroups(draft);if(ix>=0)db.games[ix]=draft;else db.games.push(draft)}
+  if(!save()){db.games=previous;db.collections=previousCollections;return}closeModal();render();toast(merged?"Exemplaire ajouté au jeu existant":ix>=0?"Modifications enregistrées":"Jeu ajouté");
+}catch{toast("Impossible d’enregistrer ce jeu.")}finally{savingGame=false}}
+function updateRating(){let r=rating(draft);if($("ratingGlobal"))$("ratingGlobal").textContent=r===null?"—":format(r)+"/20"}
+document.addEventListener("input",e=>{let el=e.target;handleExtraInput(el);if(el.dataset.field)syncField(el);if(el.id==="collectionSearch"){query=el.value;$("collectionResults").innerHTML=collectionResults()}if(el.id==="catalogSearch"){catalogQuery=el.value;$("catalogResults").innerHTML=catalogResults()}if(el.dataset.rating!==undefined&&draft){let i=el.dataset.rating;draft.ratings[i]=+el.value;$("rating_"+i).textContent=format(+el.value)+"/20";updateRating()}});
+document.addEventListener("change",e=>{let el=e.target;handleExtraChange(el);if(el.dataset.field)syncField(el);if(el.id==="statusFilter"){filterStatus=el.value;$("collectionResults").innerHTML=collectionResults()}if(el.id==="sortFilter"){sort=el.value;$("collectionResults").innerHTML=collectionResults()}if(el.id==="sagaFilter"){filterSaga=el.value;$("collectionResults").innerHTML=collectionResults()}if(el.id==="yearFilter"){profileYear=+el.value;render()}if(el.dataset.task&&draft){let t=(selectedCopy().tasks||[]).find(t=>t.id===el.dataset.task);if(t)t.done=el.checked;showDetail()}if(el.dataset.ratingEnabled!==undefined&&draft){let i=el.dataset.ratingEnabled,slider=document.querySelector('[data-rating="'+i+'"]');slider.disabled=!el.checked;if(el.checked){draft.ratings[i]=+slider.value;$("rating_"+i).textContent=format(+slider.value)+"/20"}else{delete draft.ratings[i];$("rating_"+i).textContent="N/A"}updateRating()}});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(!b)return;let a=b.dataset.action,id=b.dataset.id;
+if(copyAction(a,id)||handleExtraAction(a,id))return;
+switch(a){
+case "view":view=id;render();window.scrollTo(0,0);break;
+case "filter-platform":filterPlat=id;render();break;
+case "backfilter":backFilter=id;render();break;
+case "saga":filterSaga=id;filterGroup="all";filterGenre="Toutes";filterPlat="Tous";filterStatus="Tous";query="";view="collection";render();window.scrollTo(0,0);break;
+case "game":openGame(id);break;
+case "add":openCatalog();break;
+case "choose":newGame(CATALOG[+id]);break;
+case "custom":newGame(null);break;
+case "close":closeModal();break;
+case "detailtab":detailTab=id;showDetail();break;
+case "save-game":saveGame();break;
+case "pick-photo":$("photoInput").click();break;
+case "remove-photo":if(draft){draft.image="";refreshPhotoPreview()}break;
+case "delete-game":if(draft&&confirm("Supprimer "+draft.title+" de ta collection ?")){db.games=db.games.filter(g=>g.id!==draft.id);normalizeExtras(db);save();closeModal();render();toast("Jeu supprimé")}break;
+case "favorite":draft.favorite=!draft.favorite;showDetail();break;
+case "task-add":{let title=$("taskName")?.value.trim();if(!title){toast("Indique un objectif.");return}taskGroup=$("taskGroup")?.value.trim()||"Jeu de base";taskScope=$("taskScope")?.value||"base";const c=selectedCopy();c.tasks ||= [];c.tasks.push({id:uid(),title,group:taskGroup,scope:taskScope,done:false});showDetail();break}
+case "task-remove":e.preventDefault();selectedCopy().tasks=selectedCopy().tasks.filter(t=>t.id!==id);showDetail();break;
+case "move":{let list=db.games.filter(g=>(gameStatus(g)==="Pas commencé"||gameStatus(g)==="En pause")&&(backFilter==="Tous"||(backFilter==="Prioritaire"?g.priority==="Haute":gamePos(g,backFilter))));let i=list.findIndex(g=>g.id===id),j=i+Number(b.dataset.dir);if(j>=0&&j<list.length){let x=db.games.indexOf(list[i]),y=db.games.indexOf(list[j]);[db.games[x],db.games[y]]=[db.games[y],db.games[x]];save();render()}break}
+case "month":calendarMonth+=Number(b.dataset.dir);if(calendarMonth<0){calendarMonth=11;profileYear--}if(calendarMonth>11){calendarMonth=0;profileYear++}render();break;
+case "settings":settings();break;
+case "profile-save":db.profile.name=$("profileName").value.trim()||"Mon profil";save();render();toast("Profil enregistré");break;
+case "export":exportData();break;
+case "import":importMode="backup";$("fileInput").click();break;
+case "steam-import":importMode="steam";$("fileInput").click();break;
+case "clear-data":if(confirm("Vider toute la collection ? Cette action est irréversible sans sauvegarde.")){db.games=[];db.goals=[];db.collections=[];filterGroup="all";save();closeModal();render();toast("Collection vidée")}break;
+}});
+$("photoInput").addEventListener("change",async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file||!draft)return;
+  const current=draft;
+  try{const data=await compressPhoto(file);if(draft!==current)return;draft.image=data;refreshPhotoPreview();toast("Photo sélectionnée")}
+  catch(error){toast(error.message||"Impossible de charger la photo.")}
+});
+new MutationObserver(hydratePhotos).observe(document.body,{childList:true,subtree:true});
+$("fileInput").addEventListener("change",e=>{let f=e.target.files[0];if(f)importFile(f);e.target.value=""});
+$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal)closeModal()});
+if("serviceWorker"in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+render();
+
+</script></body></html>
